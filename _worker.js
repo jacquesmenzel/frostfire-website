@@ -218,6 +218,10 @@ export default {
       const page = await env.ASSETS.fetch(new Request(new URL("/404", url), request));
       return new Response(page.body, { status: 404, headers: page.headers });
     }
+    // Retired pages (place doesn't exist) -> their hub.
+    const RETIRED = { "/areas/parks-at-meadowbrook-clayton-nc": "/service-areas/clayton-nc" };
+    const retiredTo = RETIRED[url.pathname.replace(/(\.html|\/)$/, "")];
+    if (retiredTo) return Response.redirect(new URL(retiredTo, url).toString(), 301);
     if (url.pathname === "/gmb" || url.pathname === "/gmb/") {
       return Response.redirect(GMB_LISTING_URL, 302);
     }

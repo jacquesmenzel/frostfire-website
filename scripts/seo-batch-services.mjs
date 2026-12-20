@@ -750,6 +750,8 @@ export const MORE_SERVICES = [
       { href: '../service-areas/clayton-nc.html', icon: 'fa-map-marker-alt', title: 'Clayton', body: 'City hub' },
     ],
   },
+  // Hand-written 12/20: services/mini-split-installation-cary-nc.html carries <!-- ff:hand-written -->,
+  // so publish-service-page.mjs keeps it; edit the HTML, not this template entry.
   {
     slug: 'mini-split-installation-cary-nc',
     title: 'Mini Split Installation Cary NC | Ductless HVAC | Frost Fire',
