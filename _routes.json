@@ -7,6 +7,7 @@
     "/images/*",
     "/css/*",
     "/js/*",
+    "/fonts/*",
     "/blog/images/*",
     "/favicon.ico",
     "/chat-widget.js",
