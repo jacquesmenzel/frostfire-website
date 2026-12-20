@@ -1,4 +1,4 @@
-/* /claim booking flow (2026 design): coupon summary, progress, one-tap answers. */
+/* /claim booking flow (2026 design): coupon summary, progress, one-tap answers, multi-select chips. */
 .claim-bar{position:sticky;top:0;z-index:20;border-block:1px solid var(--ff-glass-line);background:var(--ff-night);color:#fff}
 .claim-wrap{width:100%;max-width:44rem;margin-inline:auto;padding-inline:var(--ff-gutter)}
 .claim-bar .claim-wrap{display:flex;align-items:center;gap:1rem;padding-block:.75rem}
@@ -16,14 +16,28 @@
 .claim-h{margin-top:2rem;font:750 var(--ff-fs-section)/1.03 var(--ff-display);letter-spacing:-.035em;outline:none;scroll-margin-top:10rem}
 .claim-body{margin-top:1.75rem}
 .claim-choices{display:grid;gap:.75rem}
-.claim-choices--4{grid-template-columns:1fr 1fr;gap:.5rem}
-.claim-choice{display:flex;align-items:center;width:100%;min-height:4.25rem;padding:.875rem 1.25rem;border:2px solid var(--ff-line);border-radius:var(--ff-r-card);background:var(--ff-surface);color:var(--ff-ink);font:650 1.125rem/1.25 var(--ff-font);text-align:left;cursor:pointer;transition:border-color .2s,background-color .2s,transform .25s var(--ff-ease)}
+.claim-choices--2{grid-template-columns:1fr 1fr;gap:.625rem}
+.claim-choice{display:flex;align-items:center;width:100%;min-height:4rem;padding:.75rem 1.125rem;border:2px solid var(--ff-line);border-radius:var(--ff-r-card);background:var(--ff-surface);color:var(--ff-ink);font:650 1.125rem/1.25 var(--ff-font);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .2s,background-color .2s,transform .25s var(--ff-ease)}
 .claim-choice:hover{border-color:var(--ff-azure);transform:translateY(-2px)}
 .claim-choice[aria-pressed="true"]{border-color:var(--ff-azure-strong);background:var(--ff-azure-strong);color:#fff}
-.claim-choice--small{justify-content:center;min-height:3.25rem;padding:.5rem .75rem;font-size:1rem;text-align:center}
-.claim-gap{margin-top:1.5rem}
-.claim-big{min-height:4rem;border-radius:var(--ff-r-btn);font-size:1.375rem;font-weight:650}
-.claim-fields{display:grid;gap:1rem}
+.claim-big{min-height:3.5rem;border-radius:var(--ff-r-btn);font-size:1.125rem;font-weight:600}
+.claim-fields{display:grid;gap:1.25rem}
+.claim-set{margin:0;padding:0;border:0;min-width:0}
+.claim-set legend{padding:0}
+.claim-addr{display:grid;grid-template-columns:minmax(0,1fr) 7rem;gap:.75rem}
+.claim-f--street{grid-column:1/-1}
+.claim-addr .ff-label{font-weight:500;color:var(--ff-ink-soft)}
+.claim-note{min-height:5.5rem;font-size:1.0625rem}
+.claim-opt{font-weight:400;color:var(--ff-ink-soft)}
+.claim-hint{margin-top:.5rem;font-size:var(--ff-fs-small);color:var(--ff-ink-soft)}
+.claim-chips{display:grid;gap:.625rem}
+.claim-chips--2{grid-template-columns:1fr 1fr}
+.claim-chip{display:flex;align-items:center;gap:.75rem;width:100%;min-height:4rem;padding:.75rem 1rem;border:2px solid var(--ff-line);border-radius:var(--ff-r-card);background:var(--ff-surface);color:var(--ff-ink);font:650 1.0625rem/1.25 var(--ff-font);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .2s,background-color .2s}
+.claim-chip:hover{border-color:var(--ff-azure)}
+.claim-chip__box{display:flex;flex:none;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;border:2px solid var(--ff-line-strong);border-radius:.375rem;background:var(--ff-surface);color:transparent}
+.claim-chip__box svg{width:1rem;height:1rem}
+.claim-chip[aria-pressed="true"]{border-color:var(--ff-azure-strong);background:var(--ff-azure-strong);color:#fff}
+.claim-chip[aria-pressed="true"] .claim-chip__box{border-color:#fff;background:#fff;color:var(--ff-azure-strong)}
 .claim-error{margin-top:.75rem;color:var(--ff-flame-strong);font-size:var(--ff-fs-small);font-weight:600}
 .claim-nav{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.75rem;margin-top:2rem}
 .claim-nav .ff-btn:disabled{opacity:.45;cursor:not-allowed}
@@ -34,5 +48,6 @@
 .claim-summary dt{color:var(--ff-ink-soft)}
 .claim-summary dd{font-weight:600;font-variant-numeric:tabular-nums}
 .claim-call{margin-top:1.75rem}
-@media (min-width:40rem){.claim-choices--2{grid-template-columns:1fr 1fr}.claim-choices--4{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:30rem){.claim-chips--w{grid-template-columns:1fr 1fr}}
+@media (min-width:40rem){.claim-addr{grid-template-columns:minmax(0,1fr) 9rem}}
 @media (min-width:64rem){.claim-main{padding-block:3.5rem 5rem}}
