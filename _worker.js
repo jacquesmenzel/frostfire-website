@@ -218,6 +218,10 @@ export default {
       const page = await env.ASSETS.fetch(new Request(new URL("/404", url), request));
       return new Response(page.body, { status: 404, headers: page.headers });
     }
+    // Retired pages (place doesn't exist) -> their hub.
+    const RETIRED = { "/areas/parks-at-meadowbrook-clayton-nc": "/service-areas/clayton-nc" };
+    const retiredTo = RETIRED[url.pathname.replace(/(\.html|\/)$/, "")];
+    if (retiredTo) return Response.redirect(new URL(retiredTo, url).toString(), 301);
     if (url.pathname === "/gmb" || url.pathname === "/gmb/") {
       return Response.redirect(GMB_LISTING_URL, 302);
     }
@@ -245,6 +249,15 @@ export default {
     if (url.pathname === "/api/v1/public/website/work-photos") {
       return handleWebsiteReviewsProxy(request, WEBSITE_WORK_PHOTOS_UPSTREAM);
     }
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    // pages.dev serves a duplicate of the site; keep it out of search even if
+    // the _headers noindex rule is not applied to responses that pass through
+    // this Worker. Only *.pages.dev hosts; frostfirehvacr.com is untouched.
+    if (url.hostname.endsWith(".pages.dev")) {
+      const out = new Response(res.body, res);
+      out.headers.set("X-Robots-Tag", "noindex");
+      return out;
+    }
+    return res;
   },
 };

@@ -30,6 +30,7 @@ PHOTOS = {
     '01-lennox-condenser-on-pad': 'final/01-lennox-condenser-on-pad.jpg',
     '02-new-lennox-condenser-install': 'final/02-new-lennox-condenser-install.jpg',
     '03-new-condenser-new-concrete-pad': 'final/03-new-condenser-new-concrete-pad.jpg',
+    '04-lennox-packaged-unit-install': 'final/04-lennox-packaged-unit-install.jpg',
     '06-walk-in-cooler-evaporator': 'final/06-walk-in-cooler-evaporator.jpg',
     '07-rooftop-unit-morning': 'final/07-rooftop-unit-morning.jpg',
     '10-lennox-furnace-attic-drain-pan': 'final/10-lennox-furnace-attic-drain-pan.jpg',

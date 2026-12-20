@@ -910,7 +910,7 @@ def build_index() -> str:
             "name": "Homeowner HVAC Guides",
             "description": "Plain-English troubleshooting guides for heating and cooling problems, from a Triangle HVAC technician.",
             "url": url,
-            "hasPart": [{"@type": "Article", "headline": g["title"], "url": f"{SITE}/guides/{g['slug']}"} for g in GUIDES],
+            "hasPart": [{"@type": "Article", "headline": g["title"], "datePublished": UPDATED, "url": f"{SITE}/guides/{g['slug']}"} for g in GUIDES],
             "publisher": ORG,
         }
     ]

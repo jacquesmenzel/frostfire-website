@@ -296,6 +296,8 @@ function upsertSitemap(slug) {
   fs.writeFileSync(sitemapPath, xml);
 }
 
+export const HAND_WRITTEN_MARKER = '<!-- ff:hand-written -->';
+
 export function publishLocalPage(page) {
   if (!page.slug || !page.title || !page.h1 || !page.place_name) {
     throw new Error('slug, title, h1, place_name required');
@@ -303,6 +305,12 @@ export function publishLocalPage(page) {
   const dir = path.join(ROOT, 'areas');
   fs.mkdirSync(dir, { recursive: true });
   const out = path.join(dir, `${page.slug}.html`);
+  // Hand-written pages (built from CRM jobs and county records) carry this marker;
+  // the template would overwrite their real content, so leave them alone.
+  if (fs.existsSync(out) && fs.readFileSync(out, 'utf8').includes(HAND_WRITTEN_MARKER)) {
+    console.log(`Kept hand-written ${path.basename(out)}`);
+    return out;
+  }
   fs.writeFileSync(out, buildHtml(page));
   upsertSitemap(page.slug);
   return out;

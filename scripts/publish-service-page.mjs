@@ -354,6 +354,12 @@ if (!page.slug || !page.title || !page.h1) {
 }
 
 const outPath = path.join(ROOT, 'services', `${page.slug}.html`);
+// Hand-written pages (built from CRM jobs) carry this marker; the template would
+// overwrite their real content, so leave them alone.
+if (fs.existsSync(outPath) && fs.readFileSync(outPath, 'utf8').includes('<!-- ff:hand-written -->')) {
+  console.log(`Kept hand-written ${outPath}`);
+  process.exit(0);
+}
 fs.writeFileSync(outPath, buildHtml(page));
 upsertSitemap(page.slug);
 console.log(`Wrote ${outPath}`);

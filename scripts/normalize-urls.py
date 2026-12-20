@@ -6,12 +6,18 @@ og:url, schema URLs, sitemap <loc>s and internal links that end in .html all poi
 at redirects. Run after any publish script (idempotent):
 
     python3 scripts/normalize-urls.py
+
+It then runs apply-chrome-2026.py --migrate (a page a generator just wrote with the old
+header and footer gets the 2026 ones) and finishes with sitemap-lastmod.py, so every
+sitemap <lastmod> is the real last-modified date of its page.
 """
 
 from __future__ import annotations
 
 import pathlib
 import re
+import subprocess
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SKIP_DIRS = {".git", "node_modules", "scripts"}
@@ -56,6 +62,8 @@ def main() -> None:
             p.write_text(new, encoding="utf-8")
             changed += 1
     print(f"normalized {changed} of {len(files)} files")
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "apply-chrome-2026.py"), "--migrate"], check=True)
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "sitemap-lastmod.py")], check=True)
 
 
 if __name__ == "__main__":
