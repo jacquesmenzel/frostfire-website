@@ -561,6 +561,9 @@
       form.addEventListener('submit', function (event) {
         event.preventDefault();
         const fd = new FormData(form);
+        // ZIP (2026 request form) has no CRM column: it goes in details.zip and on the message.
+        const zip = String(fd.get('zip') || '').trim();
+        const baseMessage = String(fd.get('message') || '').trim();
         const lead = {
           context: buildContext(),
           lead_channel: form.getAttribute('data-ff-channel') || 'form',
@@ -570,11 +573,12 @@
           service_requested: String(fd.get('service') || fd.get('service_requested') || '').trim() || null,
           city: String(fd.get('city') || '').trim() || null,
           address: String(fd.get('address') || '').trim() || null,
-          message: String(fd.get('message') || '').trim() || null,
+          message: (baseMessage + (zip ? (baseMessage ? '\n' : '') + 'ZIP: ' + zip : '')) || null,
           details: {
             source_page: window.location.pathname,
             cta_type: form.getAttribute('data-ff-cta') || 'marked_form',
             form_id: form.id || null,
+            zip: zip || undefined,
           },
         };
         if (!lead.full_name || (!lead.phone && !lead.email)) {
