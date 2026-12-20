@@ -82,15 +82,21 @@
     return d.slice(-10) === MAIN_DIGITS;
   }
 
+  // Writes only when the value differs: on a normal visit the number is already right, and
+  // rewriting the same text made the browser lay the page out again.
+  function setText(el, text) {
+    if (el.textContent !== text) el.textContent = text;
+  }
+
   function swapEl(el, num, mode) {
-    if (el.tagName === 'A') el.setAttribute('href', 'tel:' + num.e164);
+    if (el.tagName === 'A' && el.getAttribute('href') !== 'tel:' + num.e164) el.setAttribute('href', 'tel:' + num.e164);
     if (mode !== 'href') {
       // Keep icons: if the element has a [data-ff-phone-text] child, only that text changes.
       var label = el.querySelector('[data-ff-phone-text]');
       if (label) {
-        label.textContent = num.display;
+        setText(label, num.display);
       } else if (mode !== 'auto' && el.children.length === 0) {
-        el.textContent = num.display;
+        setText(el, num.display);
       } else {
         swapTextNodes(el, num);
       }

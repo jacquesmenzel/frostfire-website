@@ -146,7 +146,7 @@
   <header class="header">
     <nav class="nav">
       <a href="../" class="logo">
-        <img src="/images/frostfire-logo-160.png" width="160" height="160" alt="Frost Fire Heating & Cooling" style="height:48px;width:auto;">
+        <picture style="display:contents"><source style="display:none" type="image/avif" srcset="/images/opt/frostfire-logo-160.avif"><source style="display:none" type="image/webp" srcset="/images/opt/frostfire-logo-160.webp"><img src="/images/frostfire-logo-160.png" width="160" height="160" alt="Frost Fire Heating & Cooling" style="height:48px;width:auto;"></picture>
       </a>
       <ul class="nav-links">
         <li><a href="../#services">Services</a></li>
@@ -160,14 +160,14 @@
         <i class="fas fa-phone"></i>
         <span>(919) 230-4439</span>
       </a>
-      <button class="mobile-toggle" onclick="document.getElementById('mobileMenu').classList.add('active')">
+      <button aria-label="Open menu" class="mobile-toggle" onclick="document.getElementById('mobileMenu').classList.add('active')">
         <i class="fas fa-bars"></i>
       </button>
     </nav>
   </header>
 
   <div class="mobile-menu" id="mobileMenu">
-    <button class="mobile-menu-close" onclick="this.parentElement.classList.remove('active')"><i class="fas fa-times"></i></button>
+    <button aria-label="Close menu" class="mobile-menu-close" onclick="this.parentElement.classList.remove('active')"><i class="fas fa-times"></i></button>
     <a href="../#services" onclick="this.parentElement.classList.remove('active')">Services</a>
     <a href="../#why-us" onclick="this.parentElement.classList.remove('active')">Why Us</a>
     <a href="../#reviews" onclick="this.parentElement.classList.remove('active')">Reviews</a>

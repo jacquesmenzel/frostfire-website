@@ -212,10 +212,10 @@
       <div>
         <p>${CONFIG.proactiveMessage}</p>
       </div>
-      <button id="cw-proactive-close">&times;</button>
+      <button id="cw-proactive-close" aria-label="Dismiss">&times;</button>
     </div>
-    <div id="cw-nudge" role="button" aria-label="Open chat">${CONFIG.phoneNudgeText}</div>
-    <div id="cw-bubble">
+    <div id="cw-nudge" role="button" tabindex="0">${CONFIG.phoneNudgeText}</div>
+    <div id="cw-bubble" role="button" tabindex="0" aria-label="Open chat">
       <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.2L4 17.2V4h16v12z"/><path d="M7 9h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2z"/></svg>
       <div id="cw-badge">1</div>
     </div>
@@ -226,12 +226,12 @@
           <h3>Sarah</h3>
           <span>Online now</span>
         </div>
-        <button id="cw-close">&times;</button>
+        <button id="cw-close" aria-label="Close chat">&times;</button>
       </div>
       <div id="cw-messages"></div>
       <div id="cw-input-area">
-        <input id="cw-input" type="text" placeholder="Type a message..." autocomplete="off">
-        <button id="cw-send"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+        <input id="cw-input" type="text" placeholder="Type a message..." aria-label="Type a message" autocomplete="off">
+        <button id="cw-send" aria-label="Send message"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
       </div>
       <div id="cw-powered">Powered by ${CONFIG.brandName}</div>
     </div>
@@ -440,6 +440,7 @@
 
   // Events
   bubble.addEventListener('click', toggleChat);
+  bubble.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bubble.click(); } });
   closeBtn.addEventListener('click', toggleChat);
   sendBtn.addEventListener('click', sendMessage);
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } });

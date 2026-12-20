@@ -41,3 +41,12 @@ If `body_html` is missing, the script can also build basic article content from 
 ## After any publish script
 
 Run `python3 scripts/normalize-urls.py` so canonicals, sitemap entries and internal links use the extensionless URLs Cloudflare serves (no `.html`).
+
+Then run the speed pass (icons, top-of-page photo, modern image formats, names for icon-only buttons; safe to run again and again, never touches text, links or schema):
+
+```bash
+~/.cache/frostfire-site/venv/bin/python scripts/speed-pass.py          # rewrite pages
+~/.cache/frostfire-site/venv/bin/python scripts/speed-pass.py --check  # exit 1 if any page still needs it
+```
+
+First time on a machine: `python3 -m venv ~/.cache/frostfire-site/venv && ~/.cache/frostfire-site/venv/bin/pip install fonttools brotli pillow`.

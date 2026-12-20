@@ -103,7 +103,7 @@
     for (var i = 0; i < 5; i++) {
       out += '<span class="ffrt-star' + (i < n ? ' is-on' : '') + '" aria-hidden="true">★</span>';
     }
-    return '<span class="ffrt-stars" aria-label="' + n + ' out of 5 stars">' + out + '</span>';
+    return '<span class="ffrt-stars" role="img" aria-label="' + n + ' out of 5 stars">' + out + '</span>';
   }
 
   function googleMark() {

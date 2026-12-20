@@ -192,3 +192,26 @@ After deploy, verify:
   `oppref`/chatgpt+cpc → ChatGPT) for the whole session, site-wide. Organic/direct visits keep
   (919) 230-4439. Add `data-ff-phone-keep` around anything that must keep the main number.
 - The `/lp/{bing,google,meta,chatgpt}/` pages ship with their tracking number in the static HTML.
+
+## When third-party tags load (2026-12-19)
+
+All third-party tags are started by `js/attribution.js` (`afterPaint` / `startTags`), never by a
+`<script>` tag in a page:
+
+- Normal visit: on the visitor's first tap, scroll, key press or mouse move, or 5 s after the page
+  has loaded (`TAG_WAIT_MS`), whichever comes first.
+- Visit from an ad (URL has gclid/gbraid/wbraid/msclkid/fbclid/oppref or a paid `utm_medium`):
+  1.5 s after load (`PAID_TAG_WAIT_MS`), so the ad platform sees the click even on a quick exit.
+- Events fired before the start queue (dataLayer/gtag, clarity, uetq, oaiq) and are sent when the
+  tag arrives. The CRM's own session / page_view / lead calls never wait.
+
+Tags: Google tag `G-EE4GQB1MS5` (one copy of gtag.js) with Google Ads `AW-11546306477` as its second
+destination, Microsoft Clarity, Microsoft UET `187281910`, ChatGPT pixel.
+
+The GTM container `GTM-5MTHDJX9` is not fetched (`loadGtmContainer: false` in
+`js/analytics-config.js`). On 12/19 its only content was a Google tag for the same GA4 id, so the
+page downloaded gtag.js twice plus GTM (~300 KB extra). If tags are ever added inside GTM, set
+`loadGtmContainer: true`.
+
+Keep it this way in any redesign: a tag pasted into a page `<head>` puts ~350 KB of script back
+into the first seconds of every visit and takes the phone speed score down with it.

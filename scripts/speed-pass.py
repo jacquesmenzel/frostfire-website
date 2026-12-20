@@ -18,6 +18,12 @@ What it does (safe to run again and again; text, links and schema are never touc
    <img> gets width/height, loads first (eager, high priority) and is preloaded in <head>.
 3. Local JPEG/PNG pictures in <img> tags get AVIF + WebP copies in /images/opt/ and a
    <picture> wrapper. The original stays as the fallback.
+4. Names for controls that only show an icon (the phone-menu open/close buttons) and a title on
+   map frames, so screen readers and Lighthouse's accessibility check can tell what they are.
+
+Not done here, because it lives in shared files every page loads (nothing to re-run):
+third-party tags wait for the visitor's first action (js/attribution.js), and the chat widget,
+reviews and phone-number scripts (chat-widget.js, js/*.js).
 """
 from __future__ import annotations
 
@@ -303,7 +309,7 @@ def rewrite_heroes(path: Path, text: str) -> str:
         if not preload:
             preload.append('<link rel="preload" as="image" type="image/avif" imagesrcset="%s" imagesizes="%s" fetchpriority="high" data-ff-hero>'
                            % (srcset('avif'), sizes))
-        return ('<picture style="display:contents"><source type="image/avif" srcset="%s" sizes="%s"><source type="image/webp" srcset="%s" sizes="%s">%s</picture>'
+        return ('<picture style="display:contents"><source style="display:none" type="image/avif" srcset="%s" sizes="%s"><source style="display:none" type="image/webp" srcset="%s" sizes="%s">%s</picture>'
                 % (srcset('avif'), sizes, srcset('webp'), sizes, img))
 
     new = IMG_RE.sub(repl, text)
@@ -353,10 +359,44 @@ def rewrite_local_images(path: Path, text: str) -> str:
                     continue
                 write_if_changed(dest, buf.getvalue())
             made[fmt] = f'/images/opt/{stem}.{fmt}'
-        sources = ''.join('<source type="image/%s" srcset="%s">' % (f, u) for f, u in made.items() if u)
+        sources = ''.join('<source style="display:none" type="image/%s" srcset="%s">' % (f, u) for f, u in made.items() if u)
         return f'<picture style="display:contents">{sources}{tag}</picture>' if sources else tag
 
     return IMG_RE.sub(repl, text)
+
+
+def hide_sources(text: str) -> str:
+    """<picture style="display:contents"> lets the <img> keep its place in the layout, but browsers
+    do not hide <source> by default: inside a flex or grid parent with a gap, each one took a gap
+    (the header logo sat 24 px too far right). Every <source> in such a picture gets display:none;
+    which file the browser picks is not affected."""
+    def fix(m):
+        return re.sub(r'<source (?!style=)', '<source style="display:none" ', m.group(0))
+    return re.sub(r'<picture style="display:contents">.*?</picture>', fix, text, flags=re.S)
+
+
+# ───────────────────────────── 4. names for icon-only controls ─────────────────────────────
+
+BUTTON_LABELS = {'mobile-toggle': 'Open menu', 'mobile-menu-close': 'Close menu'}
+BUTTON_RE = re.compile(r'<button\b[^>]*>', re.I)
+MAP_FRAME_RE = re.compile(r'<iframe\b[^>]*\bsrc="https://www\.google\.com/maps/embed[^>]*>', re.I)
+MAP_FRAME_TITLE = 'Frost Fire HVACR Service Area'
+
+
+def add_names(text: str) -> str:
+    def button(m):
+        tag = m.group(0)
+        if attr(tag, 'aria-label') is not None:
+            return tag
+        classes = (attr(tag, 'class') or '').split()
+        label = next((BUTTON_LABELS[c] for c in classes if c in BUTTON_LABELS), None)
+        return tag.replace('<button', '<button aria-label="%s"' % label, 1) if label else tag
+
+    def frame(m):
+        tag = m.group(0)
+        return tag if attr(tag, 'title') is not None else tag.replace('<iframe', '<iframe title="%s"' % MAP_FRAME_TITLE, 1)
+
+    return MAP_FRAME_RE.sub(frame, BUTTON_RE.sub(button, text))
 
 
 # ───────────────────────────── run ─────────────────────────────
@@ -366,7 +406,7 @@ def main():
     original = dict(pages)
     css_len, fonts = build_icons(pages)
     for p in list(pages):
-        pages[p] = rewrite_local_images(p, rewrite_heroes(p, pages[p]))
+        pages[p] = add_names(hide_sources(rewrite_local_images(p, rewrite_heroes(p, pages[p]))))
     n = 0
     for p, text in pages.items():
         if text != original[p]:

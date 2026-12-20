@@ -826,7 +826,7 @@
     </div>
     <nav class="nav">
       <a href="./" class="logo">
-        <picture style="display:contents"><source type="image/avif" srcset="/images/opt/frostfire-logo-160.avif"><source type="image/webp" srcset="/images/opt/frostfire-logo-160.webp"><img src="images/frostfire-logo-160.png" alt="Frost Fire Heating & Cooling" style="height:56px;width:auto;"></picture>
+        <picture style="display:contents"><source style="display:none" type="image/avif" srcset="/images/opt/frostfire-logo-160.avif"><source style="display:none" type="image/webp" srcset="/images/opt/frostfire-logo-160.webp"><img src="images/frostfire-logo-160.png" alt="Frost Fire Heating & Cooling" style="height:56px;width:auto;"></picture>
       </a>
       <ul class="nav-links">
         <li><a href="./#services">Services</a></li>
@@ -839,14 +839,14 @@
         <i class="fas fa-phone"></i>
         <span>(919) 230-4439</span>
       </a>
-      <button class="mobile-toggle" onclick="document.getElementById('mobileMenu').classList.add('active')">
+      <button aria-label="Open menu" class="mobile-toggle" onclick="document.getElementById('mobileMenu').classList.add('active')">
         <i class="fas fa-bars"></i>
       </button>
     </nav>
   </header>
 
   <div class="mobile-menu" id="mobileMenu">
-    <button class="mobile-menu-close" onclick="this.parentElement.classList.remove('active')">
+    <button aria-label="Close menu" class="mobile-menu-close" onclick="this.parentElement.classList.remove('active')">
       <i class="fas fa-times"></i>
     </button>
     <a href="./#services" onclick="this.parentElement.classList.remove('active')">Services</a>
@@ -937,7 +937,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="./" class="logo">
-            <picture style="display:contents"><source type="image/avif" srcset="/images/opt/frostfire-logo-160.avif"><source type="image/webp" srcset="/images/opt/frostfire-logo-160.webp"><img src="images/frostfire-logo-160.png" alt="Frost Fire Heating & Cooling" style="height:72px;width:auto;"></picture>
+            <picture style="display:contents"><source style="display:none" type="image/avif" srcset="/images/opt/frostfire-logo-160.avif"><source style="display:none" type="image/webp" srcset="/images/opt/frostfire-logo-160.webp"><img src="images/frostfire-logo-160.png" alt="Frost Fire Heating & Cooling" style="height:72px;width:auto;"></picture>
           </a>
           <p>Locally owned and operated HVAC and refrigeration company serving Raleigh, Durham, the Triangle, Clayton and surrounding areas. Residential and commercial service with no weekend surcharges.</p>
           <div class="footer-social">
@@ -1181,7 +1181,7 @@
         button.type = 'button';
         button.className = 'choice-card' + (state[step.id] === option.value ? ' selected' : '') + (option.image ? ' has-image' : '');
         button.innerHTML = [
-          option.image ? '<div class="choice-media"><picture style="display:contents">' + (/^images\/[\w-]+\.png$/.test(option.image) ? '<source type="image/avif" srcset="' + option.image.replace(/^images\//, '/images/opt/').replace(/\.png$/, '.avif') + '"><source type="image/webp" srcset="' + option.image.replace(/^images\//, '/images/opt/').replace(/\.png$/, '.webp') + '">' : '') + '<img src="' + option.image + '" alt="' + (option.imageAlt || option.label) + '" loading="lazy"></picture></div>' : '',
+          option.image ? '<div class="choice-media"><picture style="display:contents">' + (/^images\/[\w-]+\.png$/.test(option.image) ? '<source style="display:none" type="image/avif" srcset="' + option.image.replace(/^images\//, '/images/opt/').replace(/\.png$/, '.avif') + '"><source style="display:none" type="image/webp" srcset="' + option.image.replace(/^images\//, '/images/opt/').replace(/\.png$/, '.webp') + '">' : '') + '<img src="' + option.image + '" alt="' + (option.imageAlt || option.label) + '" loading="lazy"></picture></div>' : '',
           '<div class="choice-top">',
           '<div class="choice-icon">' + option.icon + '</div>',
           '<div class="choice-check">✓</div>',

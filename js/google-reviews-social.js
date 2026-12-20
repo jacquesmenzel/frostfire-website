@@ -42,7 +42,7 @@
 
   function googleWordmark() {
     return (
-      '<span class="ffgs-google-word" aria-label="Google">' +
+      '<span class="ffgs-google-word" role="img" aria-label="Google">' +
       '<span style="color:#4285F4">G</span>' +
       '<span style="color:#EA4335">o</span>' +
       '<span style="color:#FBBC05">o</span>' +
@@ -153,9 +153,11 @@
         (when ? '<div class="ffgs-card-date">' + escapeHtml(when) + '</div>' : '') +
         '</div>' + googleG() +
         '</div>' +
-        '<div class="ffgs-card-stars" aria-label="5 out of 5 stars">' + starsRow() + '</div>' +
+        '<div class="ffgs-card-stars" role="img" aria-label="5 out of 5 stars">' + starsRow() + '</div>' +
         '<p class="ffgs-card-text">' + escapeHtml(r.excerpt) + '</p>' +
-        '<a class="ffgs-card-more" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" data-ffgs="read-more">Read more</a>' +
+        '<a class="ffgs-card-more" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" data-ffgs="read-more">Read more' +
+        // Screen readers and link checkers get the full label; the card still shows "Read more".
+        '<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"> of the Google review by ' + escapeHtml(r.reviewer_name) + '</span></a>' +
         '</article>'
       );
     }).join('');
@@ -173,16 +175,16 @@
 
     root.hidden = false;
 
-    var track = root.querySelector('.ffgs-track');
+    var trackEl = root.querySelector('.ffgs-track');
     var nextBtn = root.querySelector('.ffgs-next');
     var reduceMotion = false;
     try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* ignore */ }
 
     function scrollByCard(dir) {
-      if (!track) return;
-      var card = track.querySelector('.ffgs-card');
+      if (!trackEl) return;
+      var card = trackEl.querySelector('.ffgs-card');
       var amount = card ? card.getBoundingClientRect().width + 16 : 300;
-      track.scrollBy({ left: dir * amount, behavior: reduceMotion ? 'auto' : 'smooth' });
+      trackEl.scrollBy({ left: dir * amount, behavior: reduceMotion ? 'auto' : 'smooth' });
     }
 
     if (nextBtn) {
@@ -199,25 +201,25 @@
     });
 
     // Gentle auto-advance when in view and not reduced-motion.
-    if (!reduceMotion && track && data.reviews.length > 1) {
+    if (!reduceMotion && trackEl && data.reviews.length > 1) {
       var timer = null;
       var paused = false;
       var start = function () {
         if (timer || paused || document.hidden) return;
         timer = window.setInterval(function () {
-          if (!track) return;
-          var max = track.scrollWidth - track.clientWidth - 4;
-          if (track.scrollLeft >= max) track.scrollTo({ left: 0, behavior: 'smooth' });
+          if (!trackEl) return;
+          var max = trackEl.scrollWidth - trackEl.clientWidth - 4;
+          if (trackEl.scrollLeft >= max) trackEl.scrollTo({ left: 0, behavior: 'smooth' });
           else scrollByCard(1);
         }, 5500);
       };
       var stop = function () {
         if (timer) { window.clearInterval(timer); timer = null; }
       };
-      track.addEventListener('mouseenter', function () { paused = true; stop(); });
-      track.addEventListener('mouseleave', function () { paused = false; start(); });
-      track.addEventListener('focusin', function () { paused = true; stop(); });
-      track.addEventListener('focusout', function () { paused = false; start(); });
+      trackEl.addEventListener('mouseenter', function () { paused = true; stop(); });
+      trackEl.addEventListener('mouseleave', function () { paused = false; start(); });
+      trackEl.addEventListener('focusin', function () { paused = true; stop(); });
+      trackEl.addEventListener('focusout', function () { paused = false; start(); });
       document.addEventListener('visibilitychange', function () {
         if (document.hidden) stop();
         else start();

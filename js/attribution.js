@@ -37,9 +37,16 @@
     document.head.appendChild(script);
   }
 
-  // Third-party tags start after the page has painted (or on the first tap/scroll), so they
-  // never hold up what the visitor sees: on phones they pushed the hero text out to 8-13 s
-  // in Lighthouse (10/26). Calls made before then queue in dataLayer/gtag/clarity/uetq.
+  // Third-party tags (Google tag, Google Ads, Clarity, Microsoft UET, ChatGPT pixel) start on the
+  // visitor's first tap, scroll, key press or mouse move, or 5 s after the page has loaded if they
+  // only read. A visit that arrives from an ad (click id or paid utm in the URL) starts them 1.5 s
+  // after load, as before, so the ad platform always sees the click even on a quick exit.
+  // They never hold up what the visitor sees: on phones they pushed the hero text out to 8-13 s
+  // in Lighthouse (10/26) and were still ~650 KB of script inside the measured load (12/19).
+  // Calls made before the start queue in dataLayer/gtag/clarity/uetq/oaiq, so nothing is lost.
+  // Our own session/page_view/lead calls to the CRM do not wait for any of this.
+  const TAG_WAIT_MS = 5000;
+  const PAID_TAG_WAIT_MS = 1500;
   let tagsStarted = false;
   const pendingTags = [];
   function afterPaint(fn) {
@@ -53,13 +60,24 @@
       try { fn(); } catch (e) { /* ignore */ }
     });
   }
+  function isPaidVisit() {
+    try {
+      const q = new URLSearchParams(window.location.search);
+      if (CLICK_ID_PARAMS.some(function (name) { return !!q.get(name); })) return true;
+      return /^(cpc|ppc|paid|paid_search|paid_social|ads|display)$/i.test(q.get('utm_medium') || '');
+    } catch (e) {
+      return true;
+    }
+  }
   window.FrostFireAfterPaint = afterPaint;
+  window.FrostFireStartTags = startTags;
   (function scheduleTags() {
     const idle = window.requestIdleCallback || function (cb) { return setTimeout(cb, 1); };
-    const go = function () { setTimeout(function () { idle(startTags, { timeout: 2000 }); }, 1500); };
+    const wait = isPaidVisit() ? PAID_TAG_WAIT_MS : TAG_WAIT_MS;
+    const go = function () { setTimeout(function () { idle(startTags, { timeout: 2000 }); }, wait); };
     if (document.readyState === 'complete') go();
     else window.addEventListener('load', go, { once: true });
-    ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (ev) {
+    ['pointerdown', 'keydown', 'touchstart', 'scroll', 'wheel', 'mousemove'].forEach(function (ev) {
       window.addEventListener(ev, startTags, { once: true, passive: true });
     });
   })();
@@ -90,7 +108,10 @@
   }
 
   function installVendorAnalytics() {
-    if (ANALYTICS_CONFIG.gtmId) {
+    // The GTM container is off by default (analytics-config.js: loadGtmContainer). On 12/19 it held
+    // one tag, the Google tag for the same GA4 id that is loaded right below, so the page fetched
+    // gtag.js twice plus GTM itself (~300 KB extra). Turn it back on there if tags are ever added in GTM.
+    if (ANALYTICS_CONFIG.gtmId && ANALYTICS_CONFIG.loadGtmContainer === true) {
       (function (w, d, s, l, i) {
         w[l] = w[l] || [];
         w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
@@ -343,6 +364,12 @@
           return '';
         });
         throw new Error('Lead API ' + resp.status + (text ? ': ' + text.slice(0, 200) : ''));
+      }
+      if (!requireOk) {
+        // Read the (tiny) reply of session/event calls. Chrome does not report a call as finished
+        // until its body is read, so speed tests (Lighthouse, PageSpeed) saw the page as "still
+        // loading", waited out their 45 s limit and counted every late script in the score.
+        resp.arrayBuffer().catch(function () {});
       }
       return resp;
     } catch (err) {
