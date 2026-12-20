@@ -245,6 +245,15 @@ export default {
     if (url.pathname === "/api/v1/public/website/work-photos") {
       return handleWebsiteReviewsProxy(request, WEBSITE_WORK_PHOTOS_UPSTREAM);
     }
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    // pages.dev serves a duplicate of the site; keep it out of search even if
+    // the _headers noindex rule is not applied to responses that pass through
+    // this Worker. Only *.pages.dev hosts; frostfirehvacr.com is untouched.
+    if (url.hostname.endsWith(".pages.dev")) {
+      const out = new Response(res.body, res);
+      out.headers.set("X-Robots-Tag", "noindex");
+      return out;
+    }
+    return res;
   },
 };

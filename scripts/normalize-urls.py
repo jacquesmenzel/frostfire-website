@@ -6,12 +6,17 @@ og:url, schema URLs, sitemap <loc>s and internal links that end in .html all poi
 at redirects. Run after any publish script (idempotent):
 
     python3 scripts/normalize-urls.py
+
+It finishes by running sitemap-lastmod.py, so every sitemap <lastmod> is the
+real last-modified date of its page.
 """
 
 from __future__ import annotations
 
 import pathlib
 import re
+import subprocess
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SKIP_DIRS = {".git", "node_modules", "scripts"}
@@ -56,6 +61,7 @@ def main() -> None:
             p.write_text(new, encoding="utf-8")
             changed += 1
     print(f"normalized {changed} of {len(files)} files")
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "sitemap-lastmod.py")], check=True)
 
 
 if __name__ == "__main__":

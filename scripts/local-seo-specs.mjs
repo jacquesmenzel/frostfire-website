@@ -1,3 +1,24 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const SITE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+// Nearby slugs whose page lives under another name.
+const NEARBY_ALIAS = {
+  'wilsons-mills-clayton-nc': '../service-areas/wilsons-mills-nc.html',
+  'garner-white-oak-nc': 'white-oak-garner-nc.html',
+};
+
+// Link a nearby slug to the page that exists: a sibling under areas/, else the
+// city hub under service-areas/ (a bare `${slug}.html` for a city would 404).
+function nearbyHref(s) {
+  if (NEARBY_ALIAS[s]) return NEARBY_ALIAS[s];
+  if (fs.existsSync(path.join(SITE_ROOT, 'areas', `${s}.html`))) return `${s}.html`;
+  if (fs.existsSync(path.join(SITE_ROOT, 'service-areas', `${s}.html`))) return `../service-areas/${s}.html`;
+  return `${s}.html`;
+}
+
 /** 50 low-competition local SEO page specs — neighborhoods & small towns, NOT Raleigh head terms. */
 export const LOCAL_SEO_SPECS = [
   // ── Clayton neighborhoods (15) ──
@@ -69,7 +90,7 @@ function spec(slug, place, city, zip, keyword, landmarks, housing, nearbySlugs, 
     : `HVAC ${place} ${city || ''} NC`.replace(/\s+/g, ' ').trim();
   const title = `${titleBase} | Frost Fire`.slice(0, 60);
   const nearby_links = nearbySlugs.map((s) => ({
-    href: `${s}.html`,
+    href: nearbyHref(s),
     title: s.replace(/-nc$/, '').replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
   }));
   return {

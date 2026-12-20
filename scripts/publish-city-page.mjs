@@ -64,15 +64,21 @@ function businessSchema(page) {
       '@type': 'OfferCatalog',
       name: `HVAC Services in ${page.city}, NC`,
       itemListElement: [
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AC Repair' } },
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Emergency HVAC Repair' } },
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Heat Pump Services' } },
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Commercial Refrigeration' } },
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Sunday HVAC Service' } },
-      ],
+        'AC Repair',
+        'Emergency HVAC Repair',
+        'Heat Pump Services',
+        'Commercial Refrigeration',
+        'Sunday HVAC Service',
+      ].map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, provider: SERVICE_PROVIDER } })),
     },
   };
 }
+
+const SERVICE_PROVIDER = {
+  '@type': 'HVACBusiness',
+  name: 'Frost Fire Heating and Cooling',
+  url: 'https://frostfirehvacr.com/',
+};
 
 function faqSchema(faqs) {
   if (!faqs?.length) return null;

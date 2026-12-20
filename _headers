@@ -16,3 +16,12 @@
 
 /favicon.ico
   Cache-Control: public, max-age=2592000
+
+# Keep the pages.dev copies out of search (frostfirehvacr.com is the only real host).
+# Placeholders match one host label, so these never match frostfirehvacr.com.
+https://frostfirehvacr.pages.dev/*
+  X-Robots-Tag: noindex
+
+# Preview and branch aliases, e.g. https://<branch-or-hash>.frostfirehvacr.pages.dev/
+https://:branch.frostfirehvacr.pages.dev/*
+  X-Robots-Tag: noindex
