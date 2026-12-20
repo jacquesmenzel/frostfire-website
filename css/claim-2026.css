@@ -1,0 +1,38 @@
+/* /claim booking flow (2026 design): coupon summary, progress, one-tap answers. */
+.claim-bar{position:sticky;top:0;z-index:20;border-block:1px solid var(--ff-glass-line);background:var(--ff-night);color:#fff}
+.claim-wrap{width:100%;max-width:44rem;margin-inline:auto;padding-inline:var(--ff-gutter)}
+.claim-bar .claim-wrap{display:flex;align-items:center;gap:1rem;padding-block:.75rem}
+.claim-mini__price{flex:none;font:800 3rem/1 var(--ff-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.claim-mini__price sup{position:relative;top:-.05em;font-size:.42em;vertical-align:top}
+.claim-mini__txt{min-width:0;font-size:var(--ff-fs-caption);line-height:1.4}
+.claim-mini__txt b{font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.claim-mini__txt s{margin-left:.25rem;color:var(--ff-on-night-soft)}
+.claim-mini__pill{display:inline-block;margin-top:.25rem;padding:.25rem .75rem;border-radius:999px;background:var(--ff-flame-strong);font-weight:800;white-space:nowrap}
+.claim-mini__who{margin-top:.25rem;color:var(--ff-on-night-soft)}
+.claim-main{padding-block:2rem 3rem}
+.claim-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:var(--ff-fs-small);font-weight:700;font-variant-numeric:tabular-nums}
+.claim-progress{height:.5rem;margin-top:.5rem;overflow:hidden;border-radius:999px;background:var(--ff-sand)}
+.claim-progress span{display:block;height:100%;border-radius:inherit;background:var(--ff-flame);transition:width .3s var(--ff-ease)}
+.claim-h{margin-top:2rem;font:750 var(--ff-fs-section)/1.03 var(--ff-display);letter-spacing:-.035em;outline:none;scroll-margin-top:10rem}
+.claim-body{margin-top:1.75rem}
+.claim-choices{display:grid;gap:.75rem}
+.claim-choices--4{grid-template-columns:1fr 1fr;gap:.5rem}
+.claim-choice{display:flex;align-items:center;width:100%;min-height:4.25rem;padding:.875rem 1.25rem;border:2px solid var(--ff-line);border-radius:var(--ff-r-card);background:var(--ff-surface);color:var(--ff-ink);font:650 1.125rem/1.25 var(--ff-font);text-align:left;cursor:pointer;transition:border-color .2s,background-color .2s,transform .25s var(--ff-ease)}
+.claim-choice:hover{border-color:var(--ff-azure);transform:translateY(-2px)}
+.claim-choice[aria-pressed="true"]{border-color:var(--ff-azure-strong);background:var(--ff-azure-strong);color:#fff}
+.claim-choice--small{justify-content:center;min-height:3.25rem;padding:.5rem .75rem;font-size:1rem;text-align:center}
+.claim-gap{margin-top:1.5rem}
+.claim-big{min-height:4rem;border-radius:var(--ff-r-btn);font-size:1.375rem;font-weight:650}
+.claim-fields{display:grid;gap:1rem}
+.claim-error{margin-top:.75rem;color:var(--ff-flame-strong);font-size:var(--ff-fs-small);font-weight:600}
+.claim-nav{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.75rem;margin-top:2rem}
+.claim-nav .ff-btn:disabled{opacity:.45;cursor:not-allowed}
+.claim-thanks{margin-top:1rem;font-size:var(--ff-fs-lead);color:var(--ff-ink-soft)}
+.claim-summary{margin-top:1.75rem;overflow:hidden;border:1px solid var(--ff-line);border-radius:var(--ff-r-tile);background:var(--ff-surface);box-shadow:var(--ff-shadow-lift)}
+.claim-summary div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:.75rem;padding:.875rem 1.25rem;border-bottom:1px solid var(--ff-line);font-size:var(--ff-fs-small)}
+.claim-summary div:last-child{border-bottom:0}
+.claim-summary dt{color:var(--ff-ink-soft)}
+.claim-summary dd{font-weight:600;font-variant-numeric:tabular-nums}
+.claim-call{margin-top:1.75rem}
+@media (min-width:40rem){.claim-choices--2{grid-template-columns:1fr 1fr}.claim-choices--4{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:64rem){.claim-main{padding-block:3.5rem 5rem}}

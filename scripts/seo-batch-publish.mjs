@@ -49,30 +49,10 @@ for (const city of NEW_CITIES) {
 }
 
 // --- Hub wiring ---
-function upsertIndexAreaTags() {
-  const indexPath = path.join(ROOT, 'index.html');
-  let html = fs.readFileSync(indexPath, 'utf8');
-  const marker = 'Fuquay-Varina, NC</a>';
-  if (!html.includes('knightdale-nc.html')) {
-    const extra = NEW_CITIES.map(
-      (c) =>
-        `\n            <a href="service-areas/${c.slug}.html" class="area-tag" style="text-decoration:none"><i class="fas fa-map-pin"></i> ${c.city}, NC</a>`
-    ).join('');
-    html = html.replace(marker, `${marker}${extra}`);
-  }
-  // Footer city list
-  if (!html.includes('service-areas/knightdale-nc.html">Knightdale')) {
-    const footerMarker = '<li><a href="service-areas/smithfield-nc.html">Smithfield, NC</a></li>';
-    const footerExtra = NEW_CITIES.map(
-      (c) => `\n            <li><a href="service-areas/${c.slug}.html">${c.city}, NC</a></li>`
-    ).join('');
-    if (html.includes(footerMarker)) {
-      html = html.replace(footerMarker, `${footerMarker}${footerExtra}`);
-    }
-  }
-  fs.writeFileSync(indexPath, html);
-  console.log('Updated index.html area tags/footer');
-}
+// upsertIndexAreaTags() retired 12/20: it patched old-style area tags (Font Awesome pins) and footer
+// links into index.html whenever 'knightdale-nc.html' was missing, which the 2026 home page is not
+// built for. City links on the home page and in the shared footer (scripts/partials/footer.html)
+// are edited by hand now.
 
 function upsertServiceAreasHub() {
   const hubPath = path.join(ROOT, 'service-areas.html');
@@ -209,7 +189,6 @@ function wireServicesHub() {
   console.log('Updated services.html schema links');
 }
 
-upsertIndexAreaTags();
 upsertServiceAreasHub();
 patchExistingCityCrossLinks();
 wireServicesHub();

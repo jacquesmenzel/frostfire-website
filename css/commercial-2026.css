@@ -1,0 +1,23 @@
+/* /commercial (2026 design). Shares site-2026.css + home-2026.css; only the commercial-only pieces are here. */
+.c-hero__grid{display:grid;gap:2rem;padding-top:1.5rem;padding-bottom:3rem}
+.c-hero h1{margin-top:1rem;font:800 var(--ff-fs-hero)/.98 var(--ff-display);letter-spacing:-.04em}
+.c-hero h1 span{color:var(--ff-flame-soft)}
+.c-hero__lead{margin-top:1.25rem;max-width:34rem;font-size:var(--ff-fs-lead);line-height:1.5;color:var(--ff-on-night-soft)}
+.c-actions{display:flex;flex-direction:column;gap:.75rem;margin-top:2rem}
+.c-hero__photo{aspect-ratio:3/2;border-radius:var(--ff-r-tile);box-shadow:var(--ff-shadow-float);background:var(--ff-night-2)}
+.c-trust{text-align:center}
+.focus{display:grid;gap:1rem;margin-top:2.5rem}
+.focus li{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:19rem;overflow:hidden;border-radius:var(--ff-r-tile);background:var(--ff-night);box-shadow:var(--ff-shadow-lift)}
+.focus .bg{position:absolute;inset:0}
+.focus__txt{position:relative;padding:1.5rem}
+.focus h3{font:700 1.75rem/1.05 var(--ff-display);letter-spacing:-.03em}
+.focus p{margin-top:.5rem;color:var(--ff-on-night-soft)}
+.c-split{display:grid;gap:2.5rem;align-items:center}
+.c-h2{margin-top:1rem;font:750 var(--ff-fs-section)/1.03 var(--ff-display);letter-spacing:-.035em}
+.c-pair{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.c-pair div{aspect-ratio:4/5;border-radius:var(--ff-r-tile);box-shadow:var(--ff-shadow-float)}
+.c-pair div+div{margin-top:2.5rem}
+.why--plain .ff-head{margin-bottom:0}
+@media (min-width:40rem){.c-actions{flex-direction:row;flex-wrap:wrap}.focus{grid-template-columns:1fr 1fr}}
+@media (min-width:64rem){.c-hero__grid{grid-template-columns:7fr 5fr;align-items:center;gap:2.5rem;padding-top:3.5rem;padding-bottom:5rem}.c-hero__photo{aspect-ratio:4/5}.focus{gap:1.25rem;margin-top:3.5rem}.focus li{min-height:24rem}.focus__txt{padding:2rem}.focus h3{font-size:2.25rem}.c-split{grid-template-columns:1fr 1fr;gap:4rem}.c-pair{gap:1.25rem}}
+@media (min-width:64rem){.is-sunday .trust ul.c-trust{grid-template-columns:repeat(4,1fr)}}

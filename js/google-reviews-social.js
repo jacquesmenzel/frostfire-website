@@ -123,10 +123,19 @@
   }
 
   function fillHeroBadge(data) {
-    var el = document.getElementById('ff-google-rating-badge');
-    if (!el || !data) return;
+    if (!data) return;
     var count = Number(data.review_count) || 0;
     var label = ratingLabel(data.average_rating);
+    // 2026 design: the badge markup stays; only the live count, label and link change
+    // (no re-render, so nothing moves). Any element on the page can carry these hooks.
+    var slots = document.querySelectorAll('[data-ffgs-count]');
+    if (slots.length) {
+      Array.prototype.forEach.call(slots, function (s) { if (count && s.textContent !== String(count)) s.textContent = String(count); });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-ffgs-label]'), function (s) { if (s.textContent !== label) s.textContent = label; });
+      return;
+    }
+    var el = document.getElementById('ff-google-rating-badge');
+    if (!el) return;
     var url = data.google_reviews_url || CFG.googleReviewsUrl;
     el.innerHTML =
       '<a class="ffgs-hero-link" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" data-ffgs="hero">' +
@@ -243,7 +252,8 @@
   function start() {
     var needsHero = document.getElementById('ff-google-rating-badge');
     var needsCarousel = document.getElementById('ff-google-reviews-carousel');
-    if (!needsHero && !needsCarousel) return;
+    var needsCount = document.querySelector('[data-ffgs-count]');
+    if (!needsHero && !needsCarousel && !needsCount) return;
 
     var run = function () {
       loadData().then(function (data) {
