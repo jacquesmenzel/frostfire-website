@@ -260,3 +260,18 @@ a:hover .ff-arrow{transform:translateX(4px)}
 .ff-field:focus{border-color:var(--ff-azure);outline:3px solid var(--ff-tint);outline-offset:0;box-shadow:0 0 0 1px var(--ff-azure)}
 select.ff-field{appearance:none;padding-right:2.5rem;background:var(--ff-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2316202B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right .75rem center}
 textarea.ff-field{min-height:6rem;resize:vertical}
+
+/* Financing callout (scripts/partials/financing.html, <!--ff:financing <location>-->). Works on legacy
+   pages too, so it sets its own type. Wording + disclosure follow Wisetack's toolkit: see /financing. */
+.ff-fin-band{padding-block:2rem;background:var(--ff-paper)}
+.ff-fin{margin:0;padding:1.25rem;border:1px solid var(--ff-line);border-left:4px solid var(--ff-azure);border-radius:var(--ff-r-card);background:var(--ff-surface);color:var(--ff-ink);font-family:var(--ff-font);font-size:var(--ff-fs-small);line-height:1.5;text-align:left}
+.ff-fin *{box-sizing:border-box}
+.ff-fin p{margin:0;padding:0;font-family:inherit;color:inherit}
+.ff-fin__row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}
+.ff-fin__ico{flex:none;width:1.75rem;height:1.75rem;color:var(--ff-azure)}
+.ff-fin__text{flex:1 1 16rem;font-size:1rem}
+.ff-fin__text b{font-weight:800}
+.ff-fin__link{display:inline-flex;align-items:center;gap:.375rem;min-height:3rem;font-weight:700;color:var(--ff-azure-strong);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.ff-fin__link:hover{color:var(--ff-flame-strong)}
+.ff-fin .ff-fin__fine{margin-top:.5rem;font-size:var(--ff-fs-caption);color:var(--ff-ink-soft)}
+.ff-fin__fine a{color:inherit;text-decoration:underline;text-underline-offset:2px}
