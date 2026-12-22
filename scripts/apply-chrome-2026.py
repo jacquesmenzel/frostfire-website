@@ -11,6 +11,8 @@ change to a partial or to css/*.css reaches every page on the next run (safe to 
     <!--ff:css site-2026.css home-2026.css--><!--/ff:css-->   css/<files> inlined as one <style>
     <!--ff:header dark--><!--/ff:header-->                    scripts/partials/header.html (dark|light)
     <!--ff:coupon--><!--/ff:coupon-->                         scripts/partials/coupon.html (any number)
+    <!--ff:financing ac-repair--><!--/ff:financing-->         scripts/partials/financing.html (Wisetack
+                                                               callout + required disclosure, see /financing)
     <!--ff:footer--><!--/ff:footer-->                         scripts/partials/footer.html (+ phone bar,
                                                                + the coupon "Claim" script)
 The page body also needs class="ff-page ff-has-bar" and the Sunday head script (see index.html).
@@ -46,7 +48,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PARTIALS = ROOT / 'scripts' / 'partials'
 SKIP_DIRS = {'.git', '.wrangler', 'node_modules', '__pycache__', 'scripts'}
-MARKER = re.compile(r'<!--ff:(css|header|coupon|footer)((?: [\w.-]+)*)-->(.*?)<!--/ff:\1-->', re.S)
+MARKER = re.compile(r'<!--ff:(css|header|coupon|financing|footer)((?: [\w.-]+)*)-->(.*?)<!--/ff:\1-->', re.S)
 
 
 def minify_css(css: str) -> str:
@@ -66,6 +68,8 @@ def piece(kind: str, args: list[str]) -> str:
     if kind == 'coupon':  # <!--ff:coupon <location> [big]-->
         html = html.replace('{{location}}', args[0] if args else 'page')
         html = html.replace('{{class}}', ' ff-coupon--big' if 'big' in args[1:] else '')
+    if kind == 'financing':  # <!--ff:financing <location>-->
+        html = html.replace('{{location}}', args[0] if args else 'page')
     return html
 
 

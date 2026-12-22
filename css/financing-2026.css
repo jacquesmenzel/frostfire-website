@@ -1,0 +1,31 @@
+/* /financing (2026 design). Shares site-2026.css + home-2026.css + commercial-2026.css (hero, actions, why list, cta). */
+.fin-note{margin-top:1rem;max-width:34rem;font-size:var(--ff-fs-caption);line-height:1.5;color:var(--ff-on-night-soft)}
+.fin-note a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.fin-tint{border-block:1px solid var(--ff-line);background:var(--ff-tint)}
+.fin-steps{display:grid;gap:1rem;margin-top:2.5rem;counter-reset:fin}
+.fin-steps li{padding:1.75rem;border:1px solid var(--ff-line);border-radius:var(--ff-r-tile);background:var(--ff-surface);box-shadow:var(--ff-shadow-lift)}
+.fin-steps__num{display:flex;align-items:center;justify-content:center;width:3rem;height:3rem;border-radius:var(--ff-r-card);background:var(--ff-night);color:#fff;font:700 1.25rem/1 var(--ff-display)}
+.fin-steps h3{margin-top:1.25rem;font:700 1.5rem/1.15 var(--ff-display);letter-spacing:-.025em}
+.fin-steps p{margin-top:.625rem;color:var(--ff-ink-soft)}
+.fin-cover{display:grid;grid-template-columns:1fr;gap:.75rem;margin-top:2.5rem}
+.fin-cover li{display:flex;gap:1rem;align-items:flex-start;padding:1.25rem;border:1px solid var(--ff-line);border-radius:var(--ff-r-card);background:var(--ff-surface)}
+.fin-cover svg{flex:none;width:1.75rem;height:1.75rem;margin-top:.125rem;color:var(--ff-flame)}
+.fin-cover b{display:block;font:700 1.125rem/1.3 var(--ff-display)}
+.fin-cover span{display:block;margin-top:.25rem;font-size:var(--ff-fs-small);color:var(--ff-ink-soft)}
+.fin-cover a{color:var(--ff-azure-strong);text-decoration:underline;text-underline-offset:2px}
+.fin-cta-row{display:flex;flex-direction:column;gap:.75rem;margin-top:2rem}
+.fin-faq{margin-top:2.5rem;max-width:52rem;border-top:1px solid var(--ff-line)}
+.fin-faq details{border-bottom:1px solid var(--ff-line)}
+.fin-faq summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.5rem;padding:1rem 0;font:700 1.125rem/1.3 var(--ff-display);cursor:pointer;list-style:none}
+.fin-faq summary::-webkit-details-marker{display:none}
+.fin-faq summary::after{content:"+";flex:none;font:400 1.75rem/1 var(--ff-font);color:var(--ff-azure)}
+.fin-faq details[open] summary::after{content:"\2212"}
+.fin-faq details p{padding-bottom:1.25rem;max-width:var(--ff-measure);color:var(--ff-ink-soft)}
+.fin-faq details p+p{margin-top:-.5rem}
+.fin-faq a{color:var(--ff-azure-strong);text-decoration:underline;text-underline-offset:2px}
+.fin-disclosure{margin-top:2.5rem;max-width:52rem;padding:1.25rem 1.5rem;border-left:4px solid var(--ff-azure);border-radius:var(--ff-r-card);background:var(--ff-tint);font-size:var(--ff-fs-small);line-height:1.55;color:var(--ff-ink)}
+.fin-disclosure a{color:var(--ff-azure-strong);text-decoration:underline;text-underline-offset:2px}
+.fin-disclosure b{display:block;margin-bottom:.375rem}
+.cta .fin-note{max-width:var(--ff-measure);margin-top:1.25rem}
+@media (min-width:40rem){.fin-cover{grid-template-columns:1fr 1fr}.fin-cta-row{flex-direction:row;flex-wrap:wrap}}
+@media (min-width:64rem){.fin-steps{grid-template-columns:repeat(3,1fr);gap:1.25rem}.fin-steps li{padding:2rem}}
