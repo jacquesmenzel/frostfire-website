@@ -874,7 +874,7 @@ def build_guide(g: dict) -> str:
   </section>
 
   <article class="guide-wrap">
-    <div class="guide-meta"><span><i class="fas fa-user"></i> By Jax, owner &amp; HVAC tech</span><span><i class="fas fa-calendar"></i> Updated {UPDATED_LABEL}</span></div>
+    <div class="guide-meta"><span><i class="fas fa-user"></i> By the techs at Frost Fire Heating &amp; Cooling</span><span><i class="fas fa-calendar"></i> Updated {UPDATED_LABEL}</span></div>
     {answer_html}
     {g['intro']}
     <div class="safety-box" role="note"><h2><i class="fas fa-triangle-exclamation"></i> Safety first</h2>{safety_html}</div>
@@ -891,7 +891,7 @@ def build_guide(g: dict) -> str:
     <p style="margin-top:20px"><strong>Services:</strong></p>
     <div class="service-links">{services}</div>
     {sources_html}
-    <div class="author-box"><div class="avatar" aria-hidden="true">J</div><p><strong>Written by Jax, owner of Frost Fire Heating &amp; Cooling, HVAC technician.</strong> I run and work every job myself across Raleigh, Durham, the Triangle, Clayton and surrounding areas. These guides are the same checks I walk customers through on the phone.</p></div>
+    <div class="author-box"><div class="avatar" aria-hidden="true">J</div><p><strong>Written by the techs at Frost Fire Heating &amp; Cooling.</strong> I run and work every job myself across Raleigh, Durham, the Triangle, Clayton and surrounding areas. These guides are the same checks I walk customers through on the phone.</p></div>
   </article>
 """
     return head(g["title"], g["desc"], url, schema) + "  " + header() + body + footer() + "</body>\n</html>\n"
@@ -919,7 +919,7 @@ def build_index() -> str:
     <div class="container">
       <div class="breadcrumb"><a href="/">Home</a> <span>/ Homeowner Guides</span></div>
       <h1>Homeowner HVAC guides</h1>
-      <p class="subtitle">What to check before you call, in plain English. Written by Jax, the owner and tech at Frost Fire Heating &amp; Cooling.</p>
+      <p class="subtitle">What to check before you call, in plain English. Written by the techs at Frost Fire Heating &amp; Cooling.</p>
     </div>
   </section>
   <section class="guide-wrap" style="max-width:1100px">
