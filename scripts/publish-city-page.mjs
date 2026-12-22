@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { realHero, heroPicture, assertNotStock } from './real-hero.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -134,9 +135,10 @@ function buildHtml(page, allCities) {
   const canonical = `https://frostfirehvacr.com/service-areas/${page.slug}.html`;
   const title = page.title;
   const meta = page.meta_description;
-  const ogImage =
-    page.hero_image ||
-    'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1200&q=80';
+  // Real job photo only (12/20: the stock New York street picture and its alt text are gone).
+  assertNotStock(page.hero_image, page.slug);
+  const hero = realHero({ key: page.hero_photo, page: `service-areas/${page.slug}.html`, city: page.city });
+  const ogImage = hero.og;
   const { pills, nearby } = renderOtherAreas(page, allCities);
   const faq = faqSchema(page.faqs);
   const faqBlock = page.faqs?.length
@@ -244,7 +246,7 @@ function buildHtml(page, allCities) {
   </section>
 
   <section style="padding:0;margin:0">
-    <img src="${esc(ogImage)}" alt="${esc(page.hero_alt || `Homes and neighborhoods in ${page.city}, NC`)}" loading="lazy" style="width:100%;max-height:400px;object-fit:cover;display:block">
+    ${heroPicture(hero)}
   </section>
 
   <section class="content-section">

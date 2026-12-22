@@ -9,8 +9,7 @@ export const GUIDES_PART1 = [
     subtitle:
       'A practical Triangle homeowner guide to preventive HVAC care — what a tune-up includes, how often you need it, and how it protects comfort in North Carolina weather.',
     category: 'Maintenance',
-    hero_image: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=1200&q=80',
-    hero_alt: 'HVAC technician performing system maintenance',
+    hero_photo: 'ra-coil-dirty', // real job photo, see scripts/hero-photos.json
     date_published: '2026-07-10',
     date_modified: '2026-07-10',
     intro: [
@@ -168,8 +167,7 @@ export const GUIDES_PART1 = [
     subtitle:
       'A calm, step-by-step checklist for Raleigh–Durham–Clayton homeowners before you call for service — and clear signs you should stop and phone a pro.',
     category: 'Troubleshooting',
-    hero_image: 'https://images.unsplash.com/photo-1631545806608-c8bba7639d4a?w=1200&q=80',
-    hero_alt: 'Residential air conditioning outdoor unit',
+    hero_photo: 'ra-condenser-mulch', // real job photo, see scripts/hero-photos.json
     date_published: '2026-07-10',
     date_modified: '2026-07-10',
     intro: [
@@ -314,8 +312,7 @@ export const GUIDES_PART1 = [
     subtitle:
       'A practical guide to diagnosing common heating and cooling noises — and which ones mean shut it down now.',
     category: 'Troubleshooting',
-    hero_image: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=1200&q=80',
-    hero_alt: 'Mechanical equipment and tools',
+    hero_photo: 'cl-a-coil', // real job photo, see scripts/hero-photos.json
     date_published: '2026-07-10',
     date_modified: '2026-07-10',
     intro: [
@@ -435,8 +432,7 @@ export const GUIDES_PART1 = [
     subtitle:
       'A clear filter schedule for North Carolina homes — including pets, allergies, MERV ratings, and the mistakes that freeze AC coils.',
     category: 'Maintenance',
-    hero_image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1200&q=80',
-    hero_alt: 'Home maintenance and cleaning',
+    hero_photo: 'ra-blower-dirty', // real job photo, see scripts/hero-photos.json
     date_published: '2026-07-10',
     date_modified: '2026-07-10',
     intro: [
@@ -543,8 +539,7 @@ export const GUIDES_PART1 = [
     subtitle:
       'North Carolina winters confuse a lot of heat pump owners. Here is how to tell safe frost from a failure — and what to do next.',
     category: 'Heat Pumps',
-    hero_image: 'https://images.unsplash.com/photo-1631545806608-c8bba7639d4a?w=1200&q=80',
-    hero_alt: 'Outdoor heat pump unit',
+    hero_photo: 'cl-heat-pump-deck', // real job photo, see scripts/hero-photos.json
     date_published: '2026-07-10',
     date_modified: '2026-07-10',
     intro: [

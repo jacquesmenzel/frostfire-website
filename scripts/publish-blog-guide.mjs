@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { realHero, heroPicture, assertNotStock } from './real-hero.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -36,7 +37,7 @@ function articleSchema(page) {
       '@type': 'WebPage',
       '@id': `https://frostfirehvacr.com/blog/${page.slug}.html`,
     },
-    image: page.hero_image,
+    image: realHero({ key: page.hero_photo, page: `blog/${page.slug}.html` }).og,
   };
 }
 
@@ -124,6 +125,8 @@ function renderRelated(related) {
 
 function buildHtml(page) {
   const canonical = `https://frostfirehvacr.com/blog/${page.slug}.html`;
+  assertNotStock(page.hero_image, page.slug);
+  const hero = realHero({ key: page.hero_photo, page: `blog/${page.slug}.html` });
   const howto = howtoSchema(page);
   const tocSections = (page.sections || [])
     .filter((s) => s.id && s.level !== 3)
@@ -147,12 +150,12 @@ function buildHtml(page) {
   <meta property="og:description" content="${esc(page.meta_description)}">
   <meta property="og:url" content="${esc(canonical)}">
   <meta property="og:site_name" content="Frost Fire Heating & Cooling">
-  <meta property="og:image" content="${esc(page.hero_image)}">
+  <meta property="og:image" content="${esc(hero.og)}">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(page.title)}">
   <meta name="twitter:description" content="${esc(page.meta_description)}">
-  <meta name="twitter:image" content="${esc(page.hero_image)}">
+  <meta name="twitter:image" content="${esc(hero.og)}">
   <link rel="canonical" href="${esc(canonical)}">
   <script type="application/ld+json">
   ${JSON.stringify(articleSchema(page), null, 2)}
@@ -192,7 +195,7 @@ function buildHtml(page) {
   </section>
 
   <section style="padding:0;margin:0">
-    <img src="${esc(page.hero_image)}" alt="${esc(page.hero_alt || page.h1)}" loading="lazy" style="width:100%;max-height:400px;object-fit:cover;display:block">
+    ${heroPicture(hero)}
   </section>
 
   <section class="content-section">

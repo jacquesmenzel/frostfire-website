@@ -204,6 +204,7 @@ export function buildLocalPage(spec) {
     primary_keyword: kw,
     service_type: spec.service_type || svc,
     hero_image: spec.hero_image,
+    hero_photo: spec.hero_photo,
     hero_alt: spec.hero_alt,
     intro,
     sections,

@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { realHero, heroPicture, assertNotStock } from './real-hero.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SITE_ROOT = path.resolve(__dirname, '..');
@@ -10,7 +11,6 @@ const BLOG_DIR = path.join(SITE_ROOT, 'blog');
 const BLOG_INDEX = path.join(BLOG_DIR, 'index.html');
 const SITEMAP = path.join(SITE_ROOT, 'sitemap.xml');
 const SITE_URL = 'https://frostfirehvacr.com';
-const DEFAULT_HERO = 'https://images.unsplash.com/photo-1642749776312-aa42ce20c9f5?w=1200&q=80';
 
 function usage() {
   console.error('Usage: node scripts/publish-blog-post.mjs path/to/blog-package.json');
@@ -47,8 +47,11 @@ function normalizePackage(raw) {
   const category = post.category || post.tag || 'HVAC';
   const excerpt = post.excerpt || post.meta_description || post.description || '';
   const metaDescription = post.meta_description || excerpt || `${title} from Frost Fire Heating & Cooling.`;
-  const heroImage = post.hero_image || post.heroImage || DEFAULT_HERO;
-  const heroAlt = post.hero_alt || post.heroAlt || title;
+  // Real job photo only: hero_photo = a key from scripts/hero-photos.json (stock URLs are refused).
+  assertNotStock(post.hero_image || post.heroImage, post.slug);
+  const hero = realHero({ key: post.hero_photo, page: post.slug ? `blog/${post.slug}.html` : undefined });
+  const heroImage = hero.og;
+  const heroAlt = hero.alt;
   const emoji = post.emoji || emojiForCategory(category);
   const bodyHtml = post.body_html || htmlFromSections(post.sections || post.outline || [], post.intro || post.caption);
 
@@ -60,6 +63,7 @@ function normalizePackage(raw) {
     metaDescription,
     heroImage,
     heroAlt,
+    hero,
     emoji,
     bodyHtml,
     canonicalUrl: `${SITE_URL}/blog/${slug}.html`,
@@ -181,7 +185,7 @@ function renderArticle(post) {
   </section>
   <!-- Hero Photo -->
   <section style="padding:0;margin:0">
-    <img src="${esc(post.heroImage)}" alt="${esc(post.heroAlt)}" loading="lazy" style="width:100%;max-height:400px;object-fit:cover;display:block">
+    ${heroPicture(post.hero)}
   </section>
   <section class="content-section">
     <div class="container">

@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { realHero, heroPicture, assertNotStock } from './real-hero.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -122,9 +123,10 @@ function renderRelated(related) {
 
 function buildHtml(page) {
   const canonical = `https://frostfirehvacr.com/areas/${page.slug}.html`;
-  const ogImage =
-    page.hero_image ||
-    'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1200&q=80';
+  // Real job photo only (12/20: the stock New York street picture and its alt text are gone).
+  assertNotStock(page.hero_image, page.slug);
+  const hero = realHero({ key: page.hero_photo, page: `areas/${page.slug}.html`, city: page.photo_city || page.parent_city || page.city });
+  const ogImage = hero.og;
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -209,7 +211,7 @@ function buildHtml(page) {
     </div>
   </section>
   <section style="padding:0;margin:0">
-    <img src="${esc(ogImage)}" alt="${esc(page.hero_alt || page.h1)}" loading="lazy" style="width:100%;max-height:400px;object-fit:cover;display:block">
+    ${heroPicture(hero)}
   </section>
   <section class="content-section">
     <div class="container">

@@ -368,8 +368,7 @@ export const NEW_SERVICES = [
     subtitle:
       'Restaurant and food-service freezer repair in Raleigh, Durham, Clayton, and the Triangle. Protect frozen inventory fast.',
     breadcrumb: 'Walk-In Freezer Repair',
-    hero_image: 'https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=1200&q=80',
-    hero_alt: 'Commercial freezer and cold storage',
+    hero_photo: 'cl-walk-in-top', // real job photo, see scripts/hero-photos.json
     intro_h2: 'Fast Walk-In Freezer Repair in Raleigh & the Triangle',
     intro_h2_html: 'Fast Walk-In Freezer Repair in <span class="gradient-text">Raleigh & the Triangle</span>',
     intro_paragraphs: [

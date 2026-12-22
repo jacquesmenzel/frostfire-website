@@ -11,8 +11,7 @@ export const MORE_SERVICES = [
     subtitle:
       'Clayton-based emergency AC repair for no-cool failures across Clayton, Raleigh, Garner, and Smithfield — no Sunday surcharge.',
     breadcrumb: 'Emergency AC Repair Clayton',
-    hero_image: 'https://images.unsplash.com/photo-1631545806608-c8bba7639d4a?w=1200&q=80',
-    hero_alt: 'Air conditioning outdoor unit',
+    hero_photo: 'cl-contactor', // real job photo, see scripts/hero-photos.json
     intro_h2: 'Same-Day Emergency AC Repair in Clayton & the Triangle',
     intro_h2_html: 'Same-Day Emergency AC Repair in <span class="gradient-text">Clayton & the Triangle</span>',
     intro_paragraphs: [
@@ -77,8 +76,7 @@ export const MORE_SERVICES = [
     subtitle:
       'When your system fails after 5pm or on the weekend, we answer — across Raleigh, Clayton, Durham, and the Triangle.',
     breadcrumb: 'After-Hours HVAC Repair',
-    hero_image: 'https://images.unsplash.com/photo-1504384764586-bb4cdc1707b0?w=1200&q=80',
-    hero_alt: 'Nighttime service call concept',
+    hero_photo: 'cl-capacitor', // real job photo, see scripts/hero-photos.json
     intro_h2: 'HVAC Help When Other Companies Are Closed',
     intro_h2_html: 'HVAC Help When Other Companies Are <span class="gradient-text">Closed</span>',
     intro_paragraphs: [
@@ -141,8 +139,7 @@ export const MORE_SERVICES = [
     subtitle:
       'Same-day restaurant cooler repair for Raleigh and Triangle food service — walk-ins, reach-ins, and make-lines.',
     breadcrumb: 'Restaurant Cooler Repair',
-    hero_image: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1200&q=80',
-    hero_alt: 'Restaurant kitchen',
+    hero_photo: 'ga-walk-in-fan', // real job photo, see scripts/hero-photos.json
     intro_h2: 'Restaurant Cooler Repair Built Around Service Hours',
     intro_h2_html: 'Restaurant Cooler Repair Built Around <span class="gradient-text">Service Hours</span>',
     intro_paragraphs: [
@@ -203,8 +200,7 @@ export const MORE_SERVICES = [
     subtitle:
       'Walk-in coolers, freezers, and commercial cold storage repair for Raleigh restaurants, cafes, and food businesses.',
     breadcrumb: 'Commercial Refrigeration Repair',
-    hero_image: 'https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=1200&q=80',
-    hero_alt: 'Commercial refrigeration equipment',
+    hero_photo: 'cl-walk-in-evap', // real job photo, see scripts/hero-photos.json
     intro_h2: 'Commercial Refrigeration Repair Across Raleigh',
     intro_h2_html: 'Commercial Refrigeration Repair Across <span class="gradient-text">Raleigh</span>',
     intro_paragraphs: [
@@ -265,8 +261,7 @@ export const MORE_SERVICES = [
     subtitle:
       'AC failed on Sunday? We are open — and we charge the same rates as weekdays across Raleigh and the Triangle.',
     breadcrumb: 'Sunday AC Repair Raleigh',
-    hero_image: 'https://images.unsplash.com/photo-1631545806608-c8bba7639d4a?w=1200&q=80',
-    hero_alt: 'Air conditioner on a sunny day',
+    hero_photo: 'ra-condenser-amana', // real job photo, see scripts/hero-photos.json
     intro_h2: 'Open Sundays for AC Repair in Raleigh',
     intro_h2_html: 'Open Sundays for AC Repair in <span class="gradient-text">Raleigh</span>',
     intro_paragraphs: [
@@ -327,8 +322,7 @@ export const MORE_SERVICES = [
     subtitle:
       'Hometown speed for Clayton no-cool calls — same-day triage, licensed techs, Sunday service without markup.',
     breadcrumb: 'Same-Day AC Repair Clayton',
-    hero_image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1200&q=80',
-    hero_alt: 'HVAC technician service',
+    hero_photo: 'cl-condenser', // real job photo, see scripts/hero-photos.json
     intro_h2: 'Same-Day AC Repair from Clayton\'s Local Team',
     intro_h2_html: 'Same-Day AC Repair from Clayton\'s <span class="gradient-text">Local Team</span>',
     intro_paragraphs: [
@@ -389,8 +383,7 @@ export const MORE_SERVICES = [
     subtitle:
       'Same-day walk-in cooler repair for Durham restaurants and food service — protect inventory without weekend markup.',
     breadcrumb: 'Walk-In Cooler Repair Durham',
-    hero_image: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1200&q=80',
-    hero_alt: 'Commercial kitchen cooler',
+    hero_photo: 'ga-walk-in-fan', // real job photo, see scripts/hero-photos.json
     intro_h2: 'Durham Restaurant Walk-In Cooler Repair',
     intro_h2_html: 'Durham Restaurant Walk-In Cooler <span class="gradient-text">Repair</span>',
     intro_paragraphs: [
@@ -451,8 +444,7 @@ export const MORE_SERVICES = [
     subtitle:
       'Commercial walk-in freezer repair for Durham restaurants — same-day options, no weekend surcharge.',
     breadcrumb: 'Walk-In Freezer Repair Durham',
-    hero_image: 'https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=1200&q=80',
-    hero_alt: 'Walk-in freezer',
+    hero_photo: 'cl-walk-in-top', // real job photo, see scripts/hero-photos.json
     intro_h2: 'Durham Walk-In Freezer Emergencies',
     intro_h2_html: 'Durham Walk-In Freezer <span class="gradient-text">Emergencies</span>',
     intro_paragraphs: [
@@ -513,8 +505,7 @@ export const MORE_SERVICES = [
     subtitle:
       'Rooftop unit repair for Clayton restaurants, retail, and offices — hometown commercial response, no Sunday surcharge.',
     breadcrumb: 'RTU Repair Clayton',
-    hero_image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=80',
-    hero_alt: 'Commercial building rooftop',
+    hero_photo: 'ca-rooftop-storm', // real job photo, see scripts/hero-photos.json
     intro_h2: 'Clayton Commercial Rooftop Unit Repair',
     intro_h2_html: 'Clayton Commercial Rooftop Unit <span class="gradient-text">Repair</span>',
     intro_paragraphs: [
@@ -575,8 +566,7 @@ export const MORE_SERVICES = [
     subtitle:
       'Saturday and Sunday HVAC repair for Durham homes and businesses — same price as weekdays.',
     breadcrumb: 'Weekend HVAC Durham',
-    hero_image: 'https://images.unsplash.com/photo-1504384764586-bb4cdc1707b0?w=1200&q=80',
-    hero_alt: 'Weekend service',
+    hero_photo: 'du-packaged', // real job photo, see scripts/hero-photos.json
     intro_h2: 'Durham Weekend HVAC Without the Markup',
     intro_h2_html: 'Durham Weekend HVAC Without the <span class="gradient-text">Markup</span>',
     intro_paragraphs: [
@@ -637,8 +627,7 @@ export const MORE_SERVICES = [
     subtitle:
       'Rooftop units, package systems, and business HVAC repair for Raleigh restaurants, retail, and offices.',
     breadcrumb: 'Commercial HVAC Repair Raleigh',
-    hero_image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=80',
-    hero_alt: 'Commercial building',
+    hero_photo: 'ra-rooftop-open', // real job photo, see scripts/hero-photos.json
     intro_h2: 'Raleigh Commercial HVAC Repair That Keeps Doors Open',
     intro_h2_html: 'Raleigh Commercial HVAC Repair That Keeps <span class="gradient-text">Doors Open</span>',
     intro_paragraphs: [
@@ -699,8 +688,7 @@ export const MORE_SERVICES = [
     subtitle:
       'Hometown heat pump repair for Clayton — reversing valve issues, auxiliary heat problems, and seasonal changeover failures.',
     breadcrumb: 'Heat Pump Repair Clayton',
-    hero_image: 'https://images.unsplash.com/photo-1631545806608-c8bba7639d4a?w=1200&q=80',
-    hero_alt: 'Heat pump outdoor unit',
+    hero_photo: 'cl-heat-pump-rheem', // real job photo, see scripts/hero-photos.json
     intro_h2: 'Clayton Heat Pump Repair Done Right',
     intro_h2_html: 'Clayton Heat Pump Repair Done <span class="gradient-text">Right</span>',
     intro_paragraphs: [
@@ -763,8 +751,7 @@ export const MORE_SERVICES = [
     subtitle:
       'Ductless mini-split installation for Cary homes and light commercial — efficient zone comfort without new ductwork.',
     breadcrumb: 'Mini Split Installation Cary',
-    hero_image: 'https://images.unsplash.com/photo-1631545806608-c8bba7639d4a?w=1200&q=80',
-    hero_alt: 'Ductless mini split wall unit',
+    hero_photo: 'ca-condenser-ferns', // real job photo, see scripts/hero-photos.json
     intro_h2: 'Cary Ductless Mini-Split Installation',
     intro_h2_html: 'Cary Ductless Mini-Split <span class="gradient-text">Installation</span>',
     intro_paragraphs: [

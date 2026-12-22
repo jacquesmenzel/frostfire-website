@@ -9,8 +9,7 @@ export const GUIDES_PART2 = [
     subtitle:
       'Fix the common thermostat problems that look like full HVAC failures — and know when the equipment (not the thermostat) is the real culprit.',
     category: 'Troubleshooting',
-    hero_image: 'https://images.unsplash.com/photo-1558002039-873aed8848d0?w=1200&q=80',
-    hero_alt: 'Smart home thermostat on wall',
+    hero_photo: 'ra-thermostat', // real job photo, see scripts/hero-photos.json
     date_published: '2026-07-10',
     date_modified: '2026-07-10',
     intro: [
@@ -125,8 +124,7 @@ export const GUIDES_PART2 = [
     subtitle:
       'A clear decision guide for nights, weekends, and holidays — so you spend money on real emergencies, not panic.',
     category: 'Emergency',
-    hero_image: 'https://images.unsplash.com/photo-1504384764586-bb4cdc1707b0?w=1200&q=80',
-    hero_alt: 'Nighttime city lights suggesting after-hours service',
+    hero_photo: 'cl-capacitor', // real job photo, see scripts/hero-photos.json
     date_published: '2026-07-10',
     date_modified: '2026-07-10',
     intro: [
@@ -239,8 +237,7 @@ export const GUIDES_PART2 = [
     subtitle:
       'Realistic lifespan expectations for Triangle cooling systems — and the factors that shorten or extend them.',
     category: 'Buying Guides',
-    hero_image: 'https://images.unsplash.com/photo-1631545806608-c8bba7639d4a?w=1200&q=80',
-    hero_alt: 'Outdoor air conditioning condenser',
+    hero_photo: 'lo-condenser', // real job photo, see scripts/hero-photos.json
     date_published: '2026-07-10',
     date_modified: '2026-07-10',
     intro: [
@@ -348,8 +345,7 @@ export const GUIDES_PART2 = [
     subtitle:
       'Your ducts are the delivery system for every dollar you spend on heating and cooling. Here is how to spot trouble.',
     category: 'Airflow',
-    hero_image: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=1200&q=80',
-    hero_alt: 'Building mechanical systems',
+    hero_photo: 'ra-ductwork', // real job photo, see scripts/hero-photos.json
     date_published: '2026-07-10',
     date_modified: '2026-07-10',
     intro: [
@@ -461,8 +457,7 @@ export const GUIDES_PART2 = [
     subtitle:
       'Why Triangle homes feel muggy even at 72°F — and the practical fixes that actually work.',
     category: 'Indoor Air Quality',
-    hero_image: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1200&q=80',
-    hero_alt: 'Comfortable home interior',
+    hero_photo: 'ra-air-handler-crawl', // real job photo, see scripts/hero-photos.json
     date_published: '2026-07-10',
     date_modified: '2026-07-10',
     intro: [
