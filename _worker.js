@@ -205,8 +205,24 @@ const GMB_LISTING_URL = "https://share.google/tHEvSN05pkMKBOxyx";
 
 const BLOCKED_PATH = /^\/(scripts|seo-pages)\/|\.(md|mjs|py)$|^\/_worker\.js$/i;
 
+// Sent with every page: always use a secure connection, don't let other sites frame us, no plug-ins.
+const SAFETY = {
+  "Strict-Transport-Security": "max-age=31536000",
+  "X-Frame-Options": "SAMEORIGIN",
+  "Content-Security-Policy": "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests",
+};
+
 export default {
   async fetch(request, env) {
+    const res = await route(request, env);
+    if (!(res.headers.get("content-type") || "").includes("text/html")) return res;
+    const out = new Response(res.body, res);
+    for (const [k, v] of Object.entries(SAFETY)) out.headers.set(k, v);
+    return out;
+  },
+};
+
+async function route(request, env) {
     const url = new URL(request.url);
     // One canonical host: www -> apex (SEO: duplicate site on www).
     if (url.hostname === "www.frostfirehvacr.com") {
@@ -218,6 +234,7 @@ export default {
       const page = await env.ASSETS.fetch(new Request(new URL("/404", url), request));
       return new Response(page.body, { status: 404, headers: page.headers });
     }
+    if (/^\/about-us\/?$/i.test(url.pathname)) return Response.redirect(new URL("/about", url).toString(), 301);
     // Retired pages (place doesn't exist) -> their hub.
     const RETIRED = { "/areas/parks-at-meadowbrook-clayton-nc": "/service-areas/clayton-nc" };
     const retiredTo = RETIRED[url.pathname.replace(/(\.html|\/)$/, "")];
@@ -259,5 +276,4 @@ export default {
       return out;
     }
     return res;
-  },
-};
+}

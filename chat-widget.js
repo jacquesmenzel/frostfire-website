@@ -206,6 +206,8 @@
   // --- DOM ---
   const container = document.createElement('div');
   container.id = 'cw-container';
+  container.setAttribute('role', 'complementary');
+  container.setAttribute('aria-label', 'Chat');
   container.innerHTML = `
     <div id="cw-proactive">
       <img src="${CONFIG.avatarUrl}" alt="Sarah" fetchpriority="low">
