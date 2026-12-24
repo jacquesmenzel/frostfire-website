@@ -40,6 +40,7 @@
 
   var section = document.createElement('section');
   section.id = 'ff-quick-quote';
+  section.setAttribute('aria-label', 'Get a fast quote');
   section.innerHTML =
     '<div class="qq">' +
       '<div>' +
