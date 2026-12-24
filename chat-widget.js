@@ -230,7 +230,7 @@
         </div>
         <button id="cw-close" aria-label="Close chat">&times;</button>
       </div>
-      <div id="cw-messages"></div>
+      <div id="cw-messages" data-clarity-mask="true"></div>
       <div id="cw-input-area">
         <input id="cw-input" type="text" placeholder="Type a message..." aria-label="Type a message" autocomplete="off">
         <button id="cw-send" aria-label="Send message"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>

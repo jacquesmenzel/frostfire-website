@@ -390,6 +390,29 @@
     };
   }
 
+  // Clarity recordings: our events, page type, channel and our own random visit number, so a lead in the
+  // CRM can be matched to its recording. Never a name, phone, email or address.
+  function clarityCall() {
+    try {
+      if (window.clarity) window.clarity.apply(null, arguments);
+    } catch {
+      /* never in the way of the page */
+    }
+  }
+
+  function clarityVisit(context) {
+    clarityCall('identify', context.visitor_id, context.session_key);
+    clarityCall('set', 'page_type', context.page_type);
+    let from = context.utm_source;
+    try {
+      const host = context.referrer_url ? new URL(context.referrer_url).hostname.replace(/^www\./, '') : '';
+      if (!from && host && host !== window.location.hostname.replace(/^www\./, '')) from = host;
+    } catch {
+      /* odd referrer: call it direct */
+    }
+    clarityCall('set', 'came_from', String(from || 'direct').slice(0, 100));
+  }
+
   function trackEvent(eventType, extra) {
     const context = buildContext();
     const eventPayload = {
@@ -405,6 +428,9 @@
     if (window.gtag && ANALYTICS_CONFIG.ga4MeasurementId) {
       window.gtag('event', eventType, eventPayload);
     }
+    if (eventType !== 'scroll_depth') clarityCall('event', eventType); // Clarity measures scrolling itself
+    // The CRM writes its own form_submit when the lead arrives. Sending it again counted every form twice.
+    if (eventType === 'form_submit') return Promise.resolve(null);
     return postJson(API.event, {
       context,
       event_type: eventType,
@@ -464,6 +490,8 @@
       } catch {
         /* never block the form */
       }
+      clarityCall('set', 'lead', 'yes');
+      clarityCall('upgrade', 'lead'); // keep this recording
       return resp;
     });
   }
@@ -473,6 +501,7 @@
     persistFirstTouch();
     installVendorAnalytics();
     const context = buildContext();
+    clarityVisit(context);
     return postJson(API.session, { context }).then(function () {
       return trackEvent('page_view', { page_type: context.page_type });
     });
@@ -587,6 +616,7 @@
         }
         trackLead(lead)
           .then(function () {
+            trackEvent('form_submit', { lead_channel: lead.lead_channel, cta_type: lead.details.cta_type });
             alert('Thanks! Your request is in our system. For immediate help call (919) 230-4439.');
             form.reset();
           })

@@ -134,7 +134,7 @@
         ['Name', trim(a.name)], ['Mobile number', trim(a.phone)], ['Contact by', prefText()],
       ];
       if (trim(a.note)) rows.push(['Note', trim(a.note)]);
-      html = '<div data-claim-step="confirmation" data-step-number="' + (STEPS.length + 1) + '" data-step-count="' + STEPS.length + '">' +
+      html = '<div data-clarity-mask="true" data-claim-step="confirmation" data-step-number="' + (STEPS.length + 1) + '" data-step-count="' + STEPS.length + '">' +
         '<p class="ff-eyebrow">Request received</p>' +
         '<h1 id="claim-h" tabindex="-1" class="claim-h">$14.44 offer applied</h1>' +
         '<p class="claim-thanks">Thanks, ' + esc(first) + '. We\'ll reach out to confirm your arrival time.</p>' +

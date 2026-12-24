@@ -99,7 +99,7 @@
     Promise.resolve(send)
       .then(function () {
         if (api && api.trackEvent) api.trackEvent('form_submit', { lead_channel: 'form', cta_type: 'quick_quote' });
-        form.innerHTML = '<div class="qq-ok">Got it, ' + name.split(' ')[0].replace(/[<>&"]/g, '') + '. We’ll reach out shortly at ' + phone.replace(/[<>&"]/g, '') + '. If it’s urgent, call (919) 230-4439.</div>';
+        form.innerHTML = '<div class="qq-ok" data-clarity-mask="true">Got it, ' + name.split(' ')[0].replace(/[<>&"]/g, '') + '. We’ll reach out shortly at ' + phone.replace(/[<>&"]/g, '') + '. If it’s urgent, call (919) 230-4439.</div>';
       })
       .catch(function () {
         btn.disabled = false;
