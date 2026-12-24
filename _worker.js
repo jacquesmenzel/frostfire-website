@@ -222,6 +222,24 @@ export default {
   },
 };
 
+const esc = (v) => String(v || "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+/** Put the job photos in the page itself, so search and AI tools that don't run scripts see them. js/work-photos.js redraws the same photos with filters.
+ *  If the photo service is slow or down, the page goes out as it is and the script loads them as before. */
+async function withWorkPhotos(res) {
+  let photos = [];
+  try {
+    const r = await fetch(`${WEBSITE_WORK_PHOTOS_UPSTREAM}?limit=500`, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(1500), cf: { cacheTtl: 600, cacheEverything: true } });
+    if (r.ok) photos = (await r.json()).photos || [];
+  } catch { /* as before */ }
+  photos = photos.filter((p) => /^https:\/\//.test(p.src || "")).slice(0, 60);
+  if (!photos.length) return res;
+  const css = ".ffw-filters-space{min-height:44px;margin:0 0 14px}.ffw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.ffw-grid figure{margin:0}.ffw-grid figure img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px}.ffw-grid figcaption{font-size:.85rem;padding-top:6px}";
+  const html = `<style>${css}</style><div class="ffw-filters-space"></div><p class="ffw-sub">${photos.length} photo${photos.length === 1 ? "" : "s"} from real Frost Fire jobs</p><div class="ffw-grid">` +
+    photos.map((p) => `<figure><img src="${esc(p.thumb || p.src)}" alt="${esc(p.alt)}" width="600" height="450" loading="lazy" decoding="async"><figcaption>${esc(p.caption)}</figcaption></figure>`).join("") + "</div>";
+  return new HTMLRewriter().on("#ff-work-gallery", { element(e) { e.setInnerContent(html, { html: true }); } }).transform(res);
+}
+
 async function route(request, env) {
     const url = new URL(request.url);
     // One canonical host: www -> apex (SEO: duplicate site on www).
@@ -266,7 +284,8 @@ async function route(request, env) {
     if (url.pathname === "/api/v1/public/website/work-photos") {
       return handleWebsiteReviewsProxy(request, WEBSITE_WORK_PHOTOS_UPSTREAM);
     }
-    const res = await env.ASSETS.fetch(request);
+    let res = await env.ASSETS.fetch(request);
+    if (/^\/our-work\/?$/.test(url.pathname) && res.ok && request.method === "GET") res = await withWorkPhotos(res);
     // pages.dev serves a duplicate of the site; keep it out of search even if
     // the _headers noindex rule is not applied to responses that pass through
     // this Worker. Only *.pages.dev hosts; frostfirehvacr.com is untouched.
