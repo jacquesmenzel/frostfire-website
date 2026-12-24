@@ -253,7 +253,10 @@ async function route(request, env) {
       const page = await env.ASSETS.fetch(new Request(new URL("/404", url), request));
       return new Response(page.body, { status: 404, headers: page.headers });
     }
-    if (/^\/about-us\/?$/i.test(url.pathname)) return Response.redirect(new URL("/about", url).toString(), 301);
+    // Addresses from the old website that people and other sites still open.
+    const OLD = { "/about-us": "/about", "/contact-us": "/contact", "/commercial-hvac": "/commercial", "/residential-hvac": "/services", "/hvac-repair": "/services", "/hvac-installation": "/services/furnace-installation", "/ductwork": "/services/ductwork", "/walk-in-cooler-freezer": "/services/walk-in-cooler-repair-raleigh-nc", "/faqs": "/guides" };
+    const oldTo = OLD[url.pathname.toLowerCase().replace(/\/$/, "")];
+    if (oldTo) return Response.redirect(new URL(oldTo + url.search, url).toString(), 301);
     // Retired pages (place doesn't exist) -> their hub.
     const RETIRED = { "/areas/parks-at-meadowbrook-clayton-nc": "/service-areas/clayton-nc" };
     const retiredTo = RETIRED[url.pathname.replace(/(\.html|\/)$/, "")];

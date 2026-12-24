@@ -117,20 +117,20 @@
       flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px;
       min-height: 280px; max-height: 340px; background: #f8fafc;
     }
-    .cw-msg { display: flex; gap: 8px; max-width: 85%; animation: cwFadeIn 0.3s ease; }
-    .cw-msg.user { align-self: flex-end; flex-direction: row-reverse; }
-    .cw-msg-avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; flex-shrink: 0; margin-top: 2px; }
-    .cw-msg-bubble {
+    #cw-container .cw-msg { display: flex; gap: 8px; max-width: 85%; animation: cwFadeIn 0.3s ease; }
+    #cw-container .cw-msg.user { align-self: flex-end; flex-direction: row-reverse; }
+    #cw-container .cw-msg-avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; flex-shrink: 0; margin-top: 2px; }
+    #cw-container .cw-msg-bubble {
       padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.45;
       word-wrap: break-word; white-space: pre-wrap;
     }
-    .cw-msg.assistant .cw-msg-bubble { background: white; color: #1e293b; border: 1px solid #e2e8f0; border-bottom-left-radius: 4px; }
-    .cw-msg.user .cw-msg-bubble { background: ${CONFIG.brandColor}; color: white; border-bottom-right-radius: 4px; }
-    .cw-typing { display: flex; gap: 8px; align-items: center; padding: 4px 0; }
-    .cw-typing-dots { display: flex; gap: 4px; background: white; border: 1px solid #e2e8f0; padding: 10px 14px; border-radius: 16px; border-bottom-left-radius: 4px; }
-    .cw-typing-dots span { width: 7px; height: 7px; background: #94a3b8; border-radius: 50%; animation: cwBounce 1.4s infinite; }
-    .cw-typing-dots span:nth-child(2) { animation-delay: 0.2s; }
-    .cw-typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+    #cw-container .cw-msg.assistant .cw-msg-bubble { background: white; color: #1e293b; border: 1px solid #e2e8f0; border-bottom-left-radius: 4px; }
+    #cw-container .cw-msg.user .cw-msg-bubble { background: ${CONFIG.brandColor}; color: white; border-bottom-right-radius: 4px; }
+    #cw-container .cw-typing { display: flex; gap: 8px; align-items: center; padding: 4px 0; }
+    #cw-container .cw-typing-dots { display: flex; gap: 4px; background: white; border: 1px solid #e2e8f0; padding: 10px 14px; border-radius: 16px; border-bottom-left-radius: 4px; }
+    #cw-container .cw-typing-dots span { width: 7px; height: 7px; background: #94a3b8; border-radius: 50%; animation: cwBounce 1.4s infinite; }
+    #cw-container .cw-typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+    #cw-container .cw-typing-dots span:nth-child(3) { animation-delay: 0.4s; }
     #cw-input-area {
       padding: 12px 16px; border-top: 1px solid #e2e8f0; display: flex; gap: 8px; background: white; flex-shrink: 0;
     }
@@ -146,7 +146,7 @@
     }
     #cw-send:hover { background: ${CONFIG.brandColorLight}; }
     #cw-send svg { width: 18px; height: 18px; fill: white; }
-    #cw-powered { text-align: center; padding: 6px; font-size: 11px; color: #94a3b8; background: white; flex-shrink: 0; }
+    #cw-powered { text-align: center; padding: 6px; font-size: 11px; color: #64748b; background: white; flex-shrink: 0; }
     #cw-proactive {
       position: fixed; bottom: 96px; right: 24px; background: white; border-radius: 16px;
       box-shadow: 0 8px 32px rgba(0,0,0,0.18); padding: 16px; max-width: 320px;
