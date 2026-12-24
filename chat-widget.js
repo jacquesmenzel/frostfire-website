@@ -208,7 +208,7 @@
   container.id = 'cw-container';
   container.innerHTML = `
     <div id="cw-proactive">
-      <img src="${CONFIG.avatarUrl}" alt="Sarah">
+      <img src="${CONFIG.avatarUrl}" alt="Sarah" fetchpriority="low">
       <div>
         <p>${CONFIG.proactiveMessage}</p>
       </div>
@@ -221,7 +221,7 @@
     </div>
     <div id="cw-window">
       <div id="cw-header">
-        <img id="cw-header-avatar" src="${CONFIG.avatarUrl}" alt="Sarah">
+        <img id="cw-header-avatar" src="${CONFIG.avatarUrl}" alt="Sarah" fetchpriority="low">
         <div id="cw-header-info">
           <h3>Sarah</h3>
           <span>Online now</span>

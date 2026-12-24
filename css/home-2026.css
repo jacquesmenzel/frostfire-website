@@ -226,3 +226,9 @@
 .cta__actions{display:flex;flex-direction:column;gap:.75rem;margin-top:2.25rem}
 @media (min-width:40rem){.cta__actions{flex-direction:row}}
 @media (min-width:64rem){.cta{padding-block:10rem}}
+
+/* Photo boxes further down the page. Their size comes from the box, never from the picture, so the
+   browser can leave the inside alone until the visitor is within about 1.5 screens. Without this,
+   loading="lazy" on a slow phone still fetched five photos (700 KB) three screens down at the same
+   time as the hero photo, and the hero painted at 3.5 s instead of about 1.3 s (12/24). */
+.svc__photo,.svc__bg,.commercial__panel>div,.equip .bg,.focus .bg,.why__photo,.work li,.guide__photo,.c-pair>div,.recent li,.cta__bg{content-visibility:auto}
