@@ -208,6 +208,7 @@ const BLOCKED_PATH = /^\/(scripts|seo-pages)\/|\.(md|mjs|py)$|^\/_worker\.js$/i;
 // Sent with every page: always use a secure connection, don't let other sites frame us, no plug-ins.
 const SAFETY = {
   "Strict-Transport-Security": "max-age=31536000",
+  "Permissions-Policy": "camera=(), microphone=(self), geolocation=(self), payment=()",
   "X-Frame-Options": "SAMEORIGIN",
   "Content-Security-Policy": "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests",
 };
