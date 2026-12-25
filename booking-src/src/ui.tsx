@@ -7,7 +7,7 @@ export const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 foc
 export const fieldClass = "h-14 w-full rounded-2xl border border-input bg-card px-4 text-lg text-foreground placeholder:text-muted-foreground/80 transition focus:border-primary focus:outline-hidden focus:ring-3 focus:ring-primary/25";
 
 export function Cta({ className, children, ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { children: ReactNode }) {
-  return <button type="button" {...p} className={cn("inline-flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-flame px-6 text-lg font-semibold text-flame-foreground shadow-lift transition hover:bg-flame-strong active:scale-[0.98] disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground disabled:shadow-none", focus, className)}>{children}</button>;
+  return <button type="button" {...p} className={cn("inline-flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-night px-6 text-lg font-semibold text-on-night transition hover:bg-night-3 active:scale-[0.98] disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground", focus, className)}>{children}</button>;
 }
 export function StepHead({ eyebrow, title, sub, onBack }: { eyebrow: string; title: string; sub?: string; onBack?: () => void }) {
   return (

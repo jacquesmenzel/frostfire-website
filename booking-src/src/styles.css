@@ -24,24 +24,23 @@
   --color-flame-strong: var(--flame-strong);
   --color-flame-soft: var(--flame-soft);
   --color-flame-foreground: var(--flame-foreground);
+  --color-header: var(--header);
+  --color-cream: var(--cream);
   --color-ice: var(--ice);
   --color-success: var(--success);
   --radius-xl: 1.125rem; --radius-2xl: 1.375rem; --radius-3xl: 1.625rem;
   --font-display: "Bricolage", system-ui, sans-serif;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --shadow-lift: var(--elev-lift); --shadow-float: var(--elev-float);
+  --shadow-lift: var(--elev-lift);
 }
 :root {
-  --background: oklch(0.967 0.007 88.6); --foreground: oklch(0.239 0.026 251.3); --card: oklch(0.991 0.003 84.6);
-  --primary: oklch(0.52 0.171 256.1); --primary-foreground: oklch(1 0 0); --muted: oklch(0.932 0.013 86.8); --muted-foreground: oklch(0.444 0.023 248.3);
-  --accent: oklch(0.936 0.013 244.3); --border: oklch(0.865 0.018 84.6); --input: oklch(0.7 0.018 84.6); --ring: oklch(0.52 0.171 256.1);
-  --sand: oklch(0.932 0.013 86.8); --tint: oklch(0.936 0.013 244.3); --line-strong: oklch(0.598 0.019 84.6);
-  --night: oklch(0.159 0.036 257.3); --night-2: oklch(0.209 0.046 258.3); --night-3: oklch(0.271 0.055 256.6); --on-night: oklch(1 0 0); --on-night-soft: oklch(0.84 0.025 251.9);
-  --flame: oklch(0.575 0.19 37.5); --flame-strong: oklch(0.521 0.185 33); --flame-soft: oklch(0.8 0.13 54.8); --flame-foreground: oklch(1 0 0); --ice: oklch(0.871 0.07 229.7); --success: oklch(0.515 0.11 156.8);
-  --gradient-frostfire: linear-gradient(90deg, var(--ice), var(--primary) 38%, var(--flame-soft) 72%, var(--flame));
-  --gradient-night: radial-gradient(60rem 22rem at -10% -30%, color-mix(in oklab, var(--primary) 55%, transparent), transparent 62%), radial-gradient(44rem 20rem at 112% -20%, color-mix(in oklab, var(--flame) 46%, transparent), transparent 60%), linear-gradient(180deg, var(--night), var(--night-2));
+  /* Flat colours only, no gradients (Jax 12/24, from his own picture of the page). */
+  --background: #fff; --header: #f8fafc; --card: #fff; --foreground: #0f2442;
+  --primary: #1464c8; --primary-foreground: #fff; --ring: #1464c8; --tint: #eef5fe; --accent: #eef5fe;
+  --muted: #f1f4f8; --sand: #eceff3; --muted-foreground: #4b5768; --border: #dde2e9; --input: #929dac; --line-strong: #8591a1;
+  --night: #0d2340; --night-2: #12294a; --night-3: #1b3a63; --on-night: #fff; --on-night-soft: #c3d0e2;
+  --flame: #cf3f05; --flame-strong: #a93203; --flame-soft: #f7a469; --flame-foreground: #fff; --cream: #f7f3ec; --ice: #a8dbf7; --success: #1b7a4b;
   --elev-lift: 0 1px 2px color-mix(in oklab, var(--night-2) 6%, transparent), 0 14px 32px -14px color-mix(in oklab, var(--night-2) 24%, transparent);
-  --elev-float: 0 2px 6px color-mix(in oklab, var(--night) 10%, transparent), 0 36px 70px -28px color-mix(in oklab, var(--night) 50%, transparent);
 }
 @layer base {
   * { border-color: var(--color-border); }
@@ -49,8 +48,6 @@
   h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
   button, a { -webkit-tap-highlight-color: transparent; }
 }
-@utility bg-night-glow { background-color: var(--night); background-image: var(--gradient-night); }
-@utility bg-frostfire { background-image: var(--gradient-frostfire); }
 @utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
 @keyframes live-ping { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(2.6); opacity: 0; } }
 @utility live-ping { animation: live-ping 1.8s ease-out infinite; }

@@ -17,7 +17,7 @@ export function Home(p: P) {
   const S = { phone: PhoneStep, need: NeedStep, when: WhenStep, you: YouStep, review: ReviewStep, done: DoneStep }[b.step];
   return (
     <div ref={box} className="scroll-mt-4">
-      <div className="mb-5 h-1.5 overflow-hidden rounded-full bg-sand" role="progressbar" aria-label="Booking progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(done)}><div className="h-full rounded-full bg-frostfire transition-[width] duration-500" style={{ width: `${done}%` }} /></div>
+      <div className="mb-5 h-1.5 overflow-hidden rounded-full bg-sand" role="progressbar" aria-label="Booking progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(done)}><div className="h-full rounded-full bg-primary transition-[width] duration-500" style={{ width: `${done}%` }} /></div>
       <div key={b.step} className="animate-in duration-300 fade-in slide-in-from-bottom-2"><S {...p} /></div>
     </div>
   );
@@ -26,7 +26,7 @@ export function Home(p: P) {
 function PhoneStep({ b, set, load }: P) {
   const [busy, setBusy] = useState(false), [oops, setOops] = useState(""), ok = b.phone.length === 10;
   const next = async () => {
-    if (!ok || busy) return; setBusy(true); setOops("");
+    if (busy) return; if (!ok) { setOops("Enter your 10-digit mobile number."); document.getElementById("phone")?.focus(); return; } setBusy(true); setOops("");
     try { const r = await api.start(b.phone); void load(r.booking_pass); set({ pass: r.booking_pass, known: r.known, step: b.back && ready({ ...b, pass: r.booking_pass }) ? "review" : "need", back: false }); } catch (e) { setOops((e as Error).message); } finally { setBusy(false); }
   };
   return (
@@ -37,7 +37,7 @@ function PhoneStep({ b, set, load }: P) {
         <input id="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="(919) 555-0100" value={showPhone(b.phone)} onChange={(e) => set({ phone: digits(e.target.value) })} className={cn(fieldClass, "h-16 pl-12 font-display text-2xl font-bold tracking-wide")} />
         {ok && <span className="pop-in absolute top-1/2 right-4 grid size-7 -translate-y-1/2 place-items-center rounded-full bg-success text-primary-foreground"><Check className="size-4" aria-hidden /></span>}</div>
       <Oops>{oops}</Oops>
-      <Cta type="submit" disabled={!ok || busy} className="mt-4">{busy ? "One moment" : "Continue"}{!busy && <ChevronRight className="size-5" aria-hidden />}</Cta>
+      <Cta type="submit" disabled={busy} className="mt-4">{busy ? "One moment" : "Continue"}{!busy && <ChevronRight className="size-5" aria-hidden />}</Cta>
     </form>
   );
 }
@@ -75,7 +75,7 @@ function WhenStep({ b, set, days, calendarError, load }: P) {
         <StepHead eyebrow="Step 3 of 5" title="What kind of system do you have now?" sub="This visit is for replacing the full system. If something is broken and you want it fixed, choose Repair." onBack={() => set({ step: b.back ? "review" : "need" })} />
         <Pills label="Kind of system" options={SYSTEMS} picked={(id) => b.system === id} onPick={(id) => set({ system: id as Booking["system"] })} />
         <h3 className="mt-7 mb-2 text-2xl font-bold">Pick a time for your estimate</h3>{calendar ?? <LiveCalendar days={days!} selected={b.slot} onSelect={(slot) => set({ slot })} best={[]} />}</>}
-      <div className={cn("z-10 -mx-4 mt-4 bg-linear-to-t from-background from-70% to-transparent px-4 pt-6 pr-[5.25rem] pb-4 sm:-mx-6 sm:px-6 sm:pr-[5.25rem] lg:pr-6", ok && "sticky bottom-0")}><Cta disabled={!ok} onClick={() => set({ step: youOk(b) ? "review" : "you", back: false })} className="px-4"><span className="truncate">{label}</span>{ok && <ChevronRight className="size-5 shrink-0" aria-hidden />}</Cta></div>
+      <div className={cn("z-10 -mx-4 mt-4 border-t bg-background px-4 pt-6 pr-[5.25rem] pb-4 sm:-mx-6 sm:px-6 sm:pr-[5.25rem] lg:pr-6", ok && "sticky bottom-0")}><Cta disabled={!ok} onClick={() => set({ step: youOk(b) ? "review" : "you", back: false })} className="px-4"><span className="truncate">{label}</span>{ok && <ChevronRight className="size-5 shrink-0" aria-hidden />}</Cta></div>
     </div>
   );
 }
@@ -142,7 +142,7 @@ function DoneStep({ b, set }: P) {
       <DoneMark />
       <h2 tabIndex={-1} data-step-title className="mt-4 text-4xl leading-[1.05] font-extrabold outline-none">{booked ? "You're booked" : "Got it"}, {first(b)}.</h2>
       <p className="mt-2 text-muted-foreground">{booked ? `A text with the details is on its way to ${showPhone(b.phone)}.` : b.need === "maintenance" ? `We'll reach out at ${showPhone(b.phone)} to confirm one of your days.` : `We'll reach out at ${showPhone(b.phone)} to confirm your time.`}</p>
-      <div className="mt-6 overflow-hidden rounded-3xl bg-night-glow text-on-night shadow-float"><div className="h-1.5 bg-frostfire" />
+      <div className="mt-6 overflow-hidden rounded-3xl bg-night text-on-night shadow-lift"><div className="h-1.5 bg-primary" />
         <div className="p-5"><p className="text-xs font-semibold tracking-[0.14em] text-on-night-soft uppercase">{NEEDS.find((n) => n.id === b.need)?.title}</p><div className="mt-1 font-display text-2xl leading-tight font-bold">{times(b).map((t) => <span key={t} className="block">{t}</span>)}</div></div>
         <div className="border-t border-dashed border-on-night/25 p-5 text-sm text-on-night-soft"><p className="flex gap-2"><MapPin className="mt-0.5 size-4 shrink-0" aria-hidden />{b.street}, {b.city} {b.zip}</p></div></div>
       <div className="mt-5 grid gap-2 sm:grid-cols-2"><a href={TEL} className={cn("inline-flex h-12 items-center justify-center gap-2 rounded-2xl border bg-card font-semibold hover:border-primary", focus)}><Phone className="size-4" aria-hidden />Call to change it</a><button type="button" onClick={() => set(EMPTY)} className={cn("h-12 cursor-pointer rounded-2xl border bg-card font-semibold hover:border-primary", focus)}>Book another visit</button></div>
