@@ -49,7 +49,7 @@
     historyUrl: '/api/v1/website-chat/history',
     streamUrl: '/api/v1/website-chat/stream',
     website: 'frostfire',
-    brandName: 'Frost Fire HVACR',
+    brandName: 'Frost Fire Heating And Cooling',
     brandColor: '#1e40af',
     brandColorLight: '#3b82f6',
     proactiveMessage: "Hey! 👋 This is Sarah. Thanks for checking out our website! I'm a live rep and I'm actually online right now. If you have any questions or would like to schedule an appointment, I'm here to help!",

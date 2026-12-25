@@ -48,7 +48,7 @@ function serviceSchema(page) {
     url: `https://frostfirehvacr.com/services/${page.slug}.html`,
     provider: {
       '@type': 'HVACBusiness',
-      name: 'Frost Fire Heating and Cooling',
+      name: 'Frost Fire Heating And Cooling',
       telephone: '+19192304439',
       url: 'https://frostfirehvacr.com',
       address: {
@@ -172,7 +172,7 @@ function buildHtml(page) {
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(meta)}">
   <meta property="og:url" content="${esc(canonical)}">
-  <meta property="og:site_name" content="Frost Fire Heating & Cooling">
+  <meta property="og:site_name" content="Frost Fire Heating And Cooling">
   <meta property="og:image" content="${esc(ogImage)}">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
@@ -199,7 +199,7 @@ function buildHtml(page) {
   <header class="header">
     <nav class="nav">
       <a href="../" class="logo">
-        <img src="../images/logo.svg" alt="Frost Fire Heating & Cooling" style="height:48px;width:auto;">
+        <img src="../images/logo.svg" alt="Frost Fire Heating And Cooling" style="height:48px;width:auto;">
       </a>
       <ul class="nav-links">
         <li><a href="../#services">Services</a></li>
@@ -310,7 +310,7 @@ function buildHtml(page) {
 
   <footer class="footer">
     <div class="container">
-      <p>&copy; 2026 Frost Fire Heating and Cooling. All rights reserved. Licensed & Insured in NC.</p>
+      <p>&copy; 2026 Frost Fire Heating And Cooling. All rights reserved. Licensed & Insured in NC.</p>
       <p style="margin-top:8px"><a href="../">Home</a> · <a href="tel:9192304439">(919) 230-4439</a> · <a href="../contact.html">Contact</a> · <a href="../services.html">Services</a></p>
     </div>
   </footer>

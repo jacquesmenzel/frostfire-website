@@ -193,7 +193,7 @@
 
   function renderCollapsed() {
     var d = state.data || {};
-    var rating = Number(d.average_rating || 4.9).toFixed(1);
+    var rating = Number(d.average_rating || 4.8).toFixed(1);
     var count = Number(d.review_count || 0);
     var countLabel = count > 0 ? count + ' Google reviews' : 'Google reviews';
     return (
@@ -431,7 +431,7 @@
     }
     return {
       source: 'google',
-      business_name: raw.business_name || 'Frost Fire Heating & Cooling',
+      business_name: raw.business_name || 'Frost Fire Heating And Cooling',
       google_reviews_url: raw.google_reviews_url || CFG.googleReviewsUrl,
       phone: raw.phone || CFG.phone,
       phone_display: raw.phone_display || CFG.phoneDisplay,
@@ -458,8 +458,8 @@
       })
       .catch(function () {
         return normalizePayload({
-          average_rating: 4.9,
-          review_count: 55,
+          average_rating: 4.8,
+          review_count: 69,
           google_reviews_url: CFG.googleReviewsUrl,
           reviews: [],
         });

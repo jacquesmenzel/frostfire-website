@@ -46,7 +46,7 @@ function normalizePackage(raw) {
   const slug = slugify(post.slug || title);
   const category = post.category || post.tag || 'HVAC';
   const excerpt = post.excerpt || post.meta_description || post.description || '';
-  const metaDescription = post.meta_description || excerpt || `${title} from Frost Fire Heating & Cooling.`;
+  const metaDescription = post.meta_description || excerpt || `${title} from Frost Fire Heating And Cooling.`;
   // Real job photo only: hero_photo = a key from scripts/hero-photos.json (stock URLs are refused).
   assertNotStock(post.hero_image || post.heroImage, post.slug);
   const hero = realHero({ key: post.hero_photo, page: post.slug ? `blog/${post.slug}.html` : undefined });
@@ -110,11 +110,11 @@ function renderArticle(post) {
     description: post.metaDescription,
     author: {
       '@type': 'Organization',
-      name: 'Frost Fire Heating and Cooling',
+      name: 'Frost Fire Heating And Cooling',
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Frost Fire Heating and Cooling',
+      name: 'Frost Fire Heating And Cooling',
       url: SITE_URL,
     },
     mainEntityOfPage: {
@@ -130,7 +130,7 @@ function renderArticle(post) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${esc(post.title)} | Frost Fire HVACR</title>
+  <title>${esc(post.title)} | Frost Fire Heating And Cooling</title>
   <meta name="description" content="${esc(post.metaDescription)}">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -139,15 +139,15 @@ function renderArticle(post) {
 
   <!-- Open Graph -->
   <meta property="og:type" content="article">
-  <meta property="og:title" content="${esc(post.title)} | Frost Fire HVACR">
+  <meta property="og:title" content="${esc(post.title)} | Frost Fire Heating And Cooling">
   <meta property="og:description" content="${esc(post.metaDescription)}">
   <meta property="og:url" content="${esc(post.canonicalUrl)}">
-  <meta property="og:site_name" content="Frost Fire Heating & Cooling">
+  <meta property="og:site_name" content="Frost Fire Heating And Cooling">
   <meta property="og:image" content="${esc(post.heroImage)}">
   <meta property="og:locale" content="en_US">
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${esc(post.title)} | Frost Fire HVACR">
+  <meta name="twitter:title" content="${esc(post.title)} | Frost Fire Heating And Cooling">
   <meta name="twitter:description" content="${esc(post.metaDescription)}">
   <meta name="twitter:image" content="${esc(post.heroImage)}">
   <!-- Canonical -->
@@ -195,7 +195,7 @@ function renderArticle(post) {
 
         <div class="mt-40" style="padding:30px;background:var(--off-white);border-radius:var(--radius);text-align:center;">
           <h3>Need HVAC Service?</h3>
-          <p style="color:var(--text-light);margin-bottom:16px;">Frost Fire Heating & Cooling serves Clayton, Raleigh, Durham, Garner, and the surrounding Triangle area. Same great price on Sundays!</p>
+          <p style="color:var(--text-light);margin-bottom:16px;">Frost Fire Heating And Cooling serves Clayton, Raleigh, Durham, Garner, and the surrounding Triangle area. Same great price on Sundays!</p>
           <a href="tel:9192304439" class="btn btn-primary">📞 Call (919) 230-4439</a>
         </div>
         <div class="mt-30" style="text-align:center;">
@@ -208,7 +208,7 @@ function renderArticle(post) {
     <div class="container">
       <div class="footer-grid">
         <div class="footer-about">
-          <h4>🔥❄️ Frost Fire Heating & Cooling</h4>
+          <h4>🔥❄️ Frost Fire Heating And Cooling</h4>
           <p>Locally owned HVAC and refrigeration company based in Clayton, NC.</p>
           <div class="footer-contact-item">📞 <a href="tel:9192304439">(919) 230-4439</a></div>
           <div class="footer-contact-item">📍 Clayton, NC 27520</div>
@@ -218,7 +218,7 @@ function renderArticle(post) {
         <div><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="./">Blog</a></li><li><a href="../reviews.html">Reviews</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2026 Frost Fire Heating and Cooling. All rights reserved.</span>
+        <span>&copy; 2026 Frost Fire Heating And Cooling. All rights reserved.</span>
         <span>Licensed HVAC Contractor — Clayton, NC 27520</span>
       </div>
     </div>

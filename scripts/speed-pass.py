@@ -380,7 +380,7 @@ def hide_sources(text: str) -> str:
 BUTTON_LABELS = {'mobile-toggle': 'Open menu', 'mobile-menu-close': 'Close menu'}
 BUTTON_RE = re.compile(r'<button\b[^>]*>', re.I)
 MAP_FRAME_RE = re.compile(r'<iframe\b[^>]*\bsrc="https://www\.google\.com/maps/embed[^>]*>', re.I)
-MAP_FRAME_TITLE = 'Frost Fire HVACR Service Area'
+MAP_FRAME_TITLE = 'Frost Fire Heating And Cooling Service Area'
 
 
 def add_names(text: str) -> str:

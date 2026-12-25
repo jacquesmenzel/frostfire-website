@@ -1,4 +1,4 @@
-/* Frost Fire HVACR — Main JS */
+/* Frost Fire Heating And Cooling — Main JS */
 // Ad-channel phone numbers + Microsoft UET on every page (pages without attribution.js too).
 (function () {
   ['/js/phone-numbers.js', '/js/microsoft-uet.js'].forEach(function (src) {

@@ -131,7 +131,7 @@
     var slots = document.querySelectorAll('[data-ffgs-count]');
     if (slots.length) {
       Array.prototype.forEach.call(slots, function (s) { if (count && s.textContent !== String(count)) s.textContent = String(count); });
-      Array.prototype.forEach.call(document.querySelectorAll('[data-ffgs-label]'), function (s) { if (s.textContent !== label) s.textContent = label; });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-ffgs-label]'), function (s) { var r = Number(data.average_rating || 4.8).toFixed(1); if (s.textContent !== r) s.textContent = r; });
       return;
     }
     var el = document.getElementById('ff-google-rating-badge');

@@ -24,10 +24,10 @@ function articleSchema(page) {
     '@type': 'Article',
     headline: page.h1,
     description: page.meta_description,
-    author: { '@type': 'Organization', name: 'Frost Fire Heating and Cooling' },
+    author: { '@type': 'Organization', name: 'Frost Fire Heating And Cooling' },
     publisher: {
       '@type': 'Organization',
-      name: 'Frost Fire Heating and Cooling',
+      name: 'Frost Fire Heating And Cooling',
       url: 'https://frostfirehvacr.com',
       telephone: '+19192304439',
     },
@@ -149,7 +149,7 @@ function buildHtml(page) {
   <meta property="og:title" content="${esc(page.title)}">
   <meta property="og:description" content="${esc(page.meta_description)}">
   <meta property="og:url" content="${esc(canonical)}">
-  <meta property="og:site_name" content="Frost Fire Heating & Cooling">
+  <meta property="og:site_name" content="Frost Fire Heating And Cooling">
   <meta property="og:image" content="${esc(hero.og)}">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
@@ -201,7 +201,7 @@ function buildHtml(page) {
   <section class="content-section">
     <div class="container">
       <div class="content-body">
-        <p><em>Updated ${esc(page.date_modified || 'July 10, 2026')} · Written by Frost Fire Heating &amp; Cooling · Serving Clayton, Raleigh, Durham &amp; the Triangle</em></p>
+        <p><em>Updated ${esc(page.date_modified || 'July 10, 2026')} · Written by Frost Fire Heating And Cooling · Serving Clayton, Raleigh, Durham &amp; the Triangle</em></p>
         ${(page.intro || []).map((p) => `<p>${p}</p>`).join('\n')}
         ${renderToc(tocSections)}
         ${renderSections(page.sections)}
@@ -225,7 +225,7 @@ function buildHtml(page) {
     <div class="container">
       <div class="footer-grid">
         <div class="footer-about">
-          <h4>🔥❄️ Frost Fire Heating & Cooling</h4>
+          <h4>🔥❄️ Frost Fire Heating And Cooling</h4>
           <p>Locally owned HVAC and refrigeration company based in Clayton, NC.</p>
           <div class="footer-contact-item">📞 <a href="tel:9192304439">(919) 230-4439</a></div>
           <div class="footer-contact-item">📍 Clayton, NC 27520</div>
@@ -235,7 +235,7 @@ function buildHtml(page) {
         <div><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="./">Blog</a></li><li><a href="../reviews.html">Reviews</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2026 Frost Fire Heating and Cooling. All rights reserved.</span>
+        <span>&copy; 2026 Frost Fire Heating And Cooling. All rights reserved.</span>
         <span>Licensed HVAC Contractor — Clayton, NC</span>
       </div>
     </div>

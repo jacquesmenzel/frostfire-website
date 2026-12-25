@@ -33,7 +33,7 @@ export const NEW_CITIES = [
     population: 'About 20,000+ residents',
     wikipedia: 'https://en.wikipedia.org/wiki/Knightdale,_North_Carolina',
     intro_paragraphs: [
-      'Knightdale has grown from a quiet Wake County town into one of the Triangle\'s fastest-expanding east-side communities. New subdivisions, renovated older homes, and a rising commercial corridor along US-64 all need reliable HVAC. Frost Fire Heating and Cooling provides <strong>HVAC repair in Knightdale, NC</strong> with same-day response, licensed technicians, and the same fair rates on Sundays.',
+      'Knightdale has grown from a quiet Wake County town into one of the Triangle\'s fastest-expanding east-side communities. New subdivisions, renovated older homes, and a rising commercial corridor along US-64 all need reliable HVAC. Frost Fire Heating And Cooling provides <strong>HVAC repair in Knightdale, NC</strong> with same-day response, licensed technicians, and the same fair rates on Sundays.',
       'Housing in Knightdale ranges from established neighborhoods near downtown to newer construction around Knightdale Station and Mingo Creek. That mix means heat pumps, gas furnaces, central AC, and ductless mini-splits — and we service all of them. When summer humidity spikes or a winter cold snap hits, we keep Knightdale homes comfortable without weekend markup.',
       'Local restaurants and retail along the Business 64 corridor also call us for commercial refrigeration and rooftop unit issues. Searching for <em>emergency AC repair Knightdale</em> or a contractor open Sundays? Call <a href="tel:9192304439" style="color:var(--accent);font-weight:700">(919) 230-4439</a>.',
     ],

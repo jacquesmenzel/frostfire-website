@@ -27,7 +27,7 @@ def build() -> str:
             "@context": "https://schema.org",
             "@type": "CollectionPage",
             "name": "Our Work: Real HVAC Job Photos",
-            "description": "Photos from real Frost Fire Heating & Cooling jobs across Raleigh, Durham, the Triangle and Clayton: furnaces, heat pumps, AC, ductwork, mini-splits and commercial refrigeration.",
+            "description": "Photos from real Frost Fire Heating And Cooling jobs across Raleigh, Durham, the Triangle and Clayton: furnaces, heat pumps, AC, ductwork, mini-splits and commercial refrigeration.",
             "url": URL,
             "publisher": g.ORG,
         },
@@ -57,7 +57,7 @@ def build() -> str:
 """
     page = g.head(
         "Our Work: Real HVAC Job Photos in Raleigh, Durham & the Triangle",
-        "Photos from real Frost Fire Heating & Cooling jobs: furnace and heat pump repair, AC service, new systems, ductwork, mini-splits and commercial refrigeration across Raleigh, Durham, the Triangle and Clayton.",
+        "Photos from real Frost Fire Heating And Cooling jobs: furnace and heat pump repair, AC service, new systems, ductwork, mini-splits and commercial refrigeration across Raleigh, Durham, the Triangle and Clayton.",
         URL,
         schema,
     )

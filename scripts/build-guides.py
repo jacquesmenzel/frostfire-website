@@ -730,7 +730,7 @@ def strip_tags(s: str) -> str:
 def header() -> str:
     return (
         '<div class="top-bar"><div class="container"><div class="top-bar-badges"><span><i class="fas fa-shield-halved"></i> Licensed &amp; Insured</span><span><i class="fas fa-calendar-check"></i> No weekend surcharge</span><span><i class="fas fa-bolt"></i> Same-day service</span></div><div class="top-bar-right"><a href="tel:' + PHONE_TEL + '"><i class="fas fa-phone"></i> ' + PHONE + '</a></div></div></div>\n'
-        '  <header class="header"><nav class="nav"><a href="/" class="logo"><img src="/images/logo.svg" alt="Frost Fire Heating &amp; Cooling" style="height:48px;width:auto;"></a><ul class="nav-links"><li><a href="/#services">Services</a></li><li><a href="/#why-us">Why Us</a></li><li><a href="/#reviews">Reviews</a></li><li><a href="/service-areas">Service Areas</a></li>\n'
+        '  <header class="header"><nav class="nav"><a href="/" class="logo"><img src="/images/logo.svg" alt="Frost Fire Heating And Cooling" style="height:48px;width:auto;"></a><ul class="nav-links"><li><a href="/#services">Services</a></li><li><a href="/#why-us">Why Us</a></li><li><a href="/#reviews">Reviews</a></li><li><a href="/service-areas">Service Areas</a></li>\n'
         '        <li><a href="/blog/">Blog</a></li><li><a href="/guides/">Homeowner Guides</a></li><li><a href="/our-work">Our Work</a></li><li><a href="/contact">Contact</a></li></ul><a href="tel:' + PHONE_TEL + '" class="nav-phone"><i class="fas fa-phone"></i><span>' + PHONE + '</span></a><button class="mobile-toggle" aria-label="Open menu" onclick="document.getElementById(\'mobileMenu\').classList.add(\'active\')"><i class="fas fa-bars"></i></button></nav></header>\n'
         '  <div class="mobile-menu" id="mobileMenu"><button class="mobile-menu-close" aria-label="Close menu" onclick="this.parentElement.classList.remove(\'active\')"><i class="fas fa-times"></i></button><a href="/#services">Services</a><a href="/service-areas">Service Areas</a><a href="/guides/">Homeowner Guides</a><a href="/our-work">Our Work</a><a href="/blog/">Blog</a><a href="/contact">Contact</a><a href="tel:' + PHONE_TEL + '" class="btn btn-primary" style="margin-top:12px"><i class="fas fa-phone"></i> Call Now</a></div>\n'
     )
@@ -738,7 +738,7 @@ def header() -> str:
 
 def footer() -> str:
     return (
-        '  <footer class="footer"><div class="container"><p>&copy; 2026 Frost Fire Heating and Cooling. Licensed &amp; Insured in NC. Serving Raleigh, Durham, the Triangle, Clayton and surrounding areas.</p><p style="margin-top:8px"><a href="/">Home</a> · <a href="/guides/">Homeowner Guides</a> · <a href="/our-work">Our Work</a> · <a href="tel:' + PHONE_TEL + '">' + PHONE + '</a> · <a href="/contact">Contact</a></p></div></footer>\n'
+        '  <footer class="footer"><div class="container"><p>&copy; 2026 Frost Fire Heating And Cooling. Licensed &amp; Insured in NC. Serving Raleigh, Durham, the Triangle, Clayton and surrounding areas.</p><p style="margin-top:8px"><a href="/">Home</a> · <a href="/guides/">Homeowner Guides</a> · <a href="/our-work">Our Work</a> · <a href="tel:' + PHONE_TEL + '">' + PHONE + '</a> · <a href="/contact">Contact</a></p></div></footer>\n'
         '  <div class="floating-cta"><a href="tel:' + PHONE_TEL + '"><i class="fas fa-phone"></i> Call Now — ' + PHONE + '</a></div>\n'
         '  <script src="/js/analytics-config.js"></script>\n'
         '  <script src="/js/attribution.js"></script>\n'
@@ -771,7 +771,7 @@ def head(title: str, desc: str, url: str, schema: list) -> str:
         f'  <meta property="og:title" content="{esc(title)}">\n'
         f'  <meta property="og:description" content="{esc(desc)}">\n'
         f'  <meta property="og:url" content="{url}">\n'
-        '  <meta property="og:site_name" content="Frost Fire Heating &amp; Cooling">\n'
+        '  <meta property="og:site_name" content="Frost Fire Heating And Cooling">\n'
         '  <meta property="og:locale" content="en_US">\n'
         '  <meta name="twitter:card" content="summary">\n'
         f'  <meta name="twitter:title" content="{esc(title)}">\n'
@@ -785,7 +785,7 @@ def cta_box() -> str:
     return (
         '<div class="cta-box">'
         "<h2>Still not working? Same-day repair.</h2>"
-        "<p><strong>Frost Fire Heating &amp; Cooling</strong>: $59 diagnostic (waived with repair), same-day service, no weekend surcharge, 4.8-star rated. Licensed &amp; Insured. Serving Raleigh, Durham, the Triangle, Clayton and surrounding areas.</p>"
+        "<p><strong>Frost Fire Heating And Cooling</strong>: $59 diagnostic (waived with repair), same-day service, no weekend surcharge, 4.8-star rated. Licensed &amp; Insured. Serving Raleigh, Durham, the Triangle, Clayton and surrounding areas.</p>"
         '<div class="cta-buttons">'
         f'<a href="tel:{PHONE_TEL}" class="btn-white"><i class="fas fa-phone"></i> Call {PHONE}</a>'
         '<a href="#ff-quick-quote" class="btn-outline"><i class="fas fa-calendar-alt"></i> Request a visit</a>'
@@ -795,13 +795,13 @@ def cta_box() -> str:
 
 ORG = {
     "@type": "HVACBusiness",
-    "name": "Frost Fire Heating and Cooling",
+    "name": "Frost Fire Heating And Cooling",
     "telephone": PHONE_TEL,
     "url": SITE + "/",
     "address": {"@type": "PostalAddress", "addressLocality": "Clayton", "addressRegion": "NC", "postalCode": "27520", "addressCountry": "US"},
     "areaServed": ["Raleigh, NC", "Durham, NC", "Garner, NC", "Cary, NC", "Clayton, NC", "Smithfield, NC", "Fuquay-Varina, NC", "Knightdale, NC"],
 }
-AUTHOR = {"@type": "Person", "name": "Jax", "jobTitle": "Owner and HVAC technician", "worksFor": {"@type": "Organization", "name": "Frost Fire Heating and Cooling"}}
+AUTHOR = {"@type": "Person", "name": "Jax", "jobTitle": "Owner and HVAC technician", "worksFor": {"@type": "Organization", "name": "Frost Fire Heating And Cooling"}}
 
 
 def build_guide(g: dict) -> str:
@@ -823,7 +823,7 @@ def build_guide(g: dict) -> str:
             "datePublished": UPDATED,
             "dateModified": UPDATED,
             "author": AUTHOR,
-            "publisher": {"@type": "Organization", "name": "Frost Fire Heating and Cooling", "logo": {"@type": "ImageObject", "url": SITE + "/images/logo.svg"}},
+            "publisher": {"@type": "Organization", "name": "Frost Fire Heating And Cooling", "logo": {"@type": "ImageObject", "url": SITE + "/images/logo.svg"}},
             "mainEntityOfPage": url,
             "about": ORG,
         },
@@ -874,7 +874,7 @@ def build_guide(g: dict) -> str:
   </section>
 
   <article class="guide-wrap">
-    <div class="guide-meta"><span><i class="fas fa-user"></i> By the techs at Frost Fire Heating &amp; Cooling</span><span><i class="fas fa-calendar"></i> Updated {UPDATED_LABEL}</span></div>
+    <div class="guide-meta"><span><i class="fas fa-user"></i> By the techs at Frost Fire Heating And Cooling</span><span><i class="fas fa-calendar"></i> Updated {UPDATED_LABEL}</span></div>
     {answer_html}
     {g['intro']}
     <div class="safety-box" role="note"><h2><i class="fas fa-triangle-exclamation"></i> Safety first</h2>{safety_html}</div>
@@ -891,7 +891,7 @@ def build_guide(g: dict) -> str:
     <p style="margin-top:20px"><strong>Services:</strong></p>
     <div class="service-links">{services}</div>
     {sources_html}
-    <div class="author-box"><div class="avatar" aria-hidden="true">J</div><p><strong>Written by the techs at Frost Fire Heating &amp; Cooling.</strong> I run and work every job myself across Raleigh, Durham, the Triangle, Clayton and surrounding areas. These guides are the same checks I walk customers through on the phone.</p></div>
+    <div class="author-box"><div class="avatar" aria-hidden="true">J</div><p><strong>Written by the techs at Frost Fire Heating And Cooling.</strong> I run and work every job myself across Raleigh, Durham, the Triangle, Clayton and surrounding areas. These guides are the same checks I walk customers through on the phone.</p></div>
   </article>
 """
     return head(g["title"], g["desc"], url, schema) + "  " + header() + body + footer() + "</body>\n</html>\n"
@@ -919,7 +919,7 @@ def build_index() -> str:
     <div class="container">
       <div class="breadcrumb"><a href="/">Home</a> <span>/ Homeowner Guides</span></div>
       <h1>Homeowner HVAC guides</h1>
-      <p class="subtitle">What to check before you call, in plain English. Written by the techs at Frost Fire Heating &amp; Cooling.</p>
+      <p class="subtitle">What to check before you call, in plain English. Written by the techs at Frost Fire Heating And Cooling.</p>
     </div>
   </section>
   <section class="guide-wrap" style="max-width:1100px">
