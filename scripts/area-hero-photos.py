@@ -296,7 +296,7 @@ def picture(meta):
     return ('<picture style="display:contents"><source style="display:none" type="image/avif" srcset="%s" sizes="%s">'
             '<source style="display:none" type="image/webp" srcset="%s" sizes="%s">'
             '<img src="/images/hero/%s-1200.jpg" alt="%s" width="1200" height="900" loading="eager" fetchpriority="high" '
-            'style="width:100%%;height:auto;max-height:420px;object-fit:cover;display:block" decoding="async"></picture>'
+            'style="width:100%%;height:auto;display:block;border-radius:12px" decoding="async"></picture>'
             % (srcset(s, 'avif'), SIZES, srcset(s, 'webp'), SIZES, s, alt))
 
 
