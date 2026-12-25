@@ -1,5 +1,5 @@
 import type { Booking, Business, Day } from "./lib";
-import { PHONE } from "./lib";
+import { PHONE, today } from "./lib";
 
 const HOST = (window as any).FF_BOOKING_API ?? "https://get-forge-flow-api.fly.dev", BASE = `${HOST}/api/v1/public/website/booking`;
 export class Problem extends Error { constructor(message: string, public status: number) { super(message); } }
@@ -18,11 +18,10 @@ export const track = (event: string, extra: Record<string, unknown> = {}) => { t
 
 export const start = (phone: string) => post<{ booking_pass: string; known: boolean }>("start", { phone });
 export const matchAddress = (pass: string, typed: string) => post<{ match: { street: string; city: string; zip: string } | null }>("address", { booking_pass: pass, typed }).then((r) => r.match).catch(() => null);
-export async function openings(pass: string): Promise<Day[]> {
-  const one = await post<{ days: Day[] }>("openings", { booking_pass: pass, days: 14 }), last = one.days.at(-1)?.date; if (!last) return [];
-  const next = new Date(`${last}T12:00:00Z`); next.setUTCDate(next.getUTCDate() + 1);
-  const two = await post<{ days: Day[] }>("openings", { booking_pass: pass, start: next.toISOString().slice(0, 10), days: 14 }).catch(() => ({ days: [] as Day[] }));
-  return [...one.days, ...two.days.filter((d) => d.date > last)];
+export async function openings(pass: string): Promise<Day[]> { // four weeks, both halves at once
+  const next = new Date(`${today()}T12:00:00Z`); next.setUTCDate(next.getUTCDate() + 14);
+  const [one, two] = await Promise.all([post<{ days: Day[] }>("openings", { booking_pass: pass, days: 14 }), post<{ days: Day[] }>("openings", { booking_pass: pass, start: next.toISOString().slice(0, 10), days: 14 }).catch(() => ({ days: [] as Day[] }))]);
+  return [...one.days, ...two.days.filter((d) => d.date > (one.days.at(-1)?.date ?? ""))];
 }
 type Result = { ok: boolean; status: "booked" | "requested" };
 export const book = (b: Booking, hp: string) => post<Result>("book", { booking_pass: b.pass, kind: b.need, context: context(), name: b.name.trim(), street: b.street.trim(), city: b.city.trim(), zip: b.zip.trim(), times: b.need === "maintenance" ? b.days : b.slot ? [b.slot] : [], soon: b.soon, system: b.system, need: b.problem.trim(), note: b.note.trim(), hp });
