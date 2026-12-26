@@ -254,8 +254,8 @@ async function route(request, env) {
       return new Response(page.body, { status: 404, headers: page.headers });
     }
     // Addresses from the old website that people and other sites still open.
-    const OLD = { "/about-us": "/about", "/contact-us": "/contact", "/commercial-hvac": "/commercial", "/residential-hvac": "/services", "/hvac-repair": "/services", "/hvac-installation": "/services/furnace-installation", "/ductwork": "/services/ductwork", "/walk-in-cooler-freezer": "/services/walk-in-cooler-repair-raleigh-nc", "/faqs": "/guides" };
-    const oldTo = OLD[url.pathname.toLowerCase().replace(/\/$/, "")];
+    const OLD = { "/about-us": "/about", "/contact-us": "/contact", "/commercial-hvac": "/commercial", "/residential-hvac": "/services", "/hvac-repair": "/services", "/hvac-installation": "/services/furnace-installation", "/ductwork": "/services/ductwork", "/walk-in-cooler-freezer": "/services/walk-in-cooler-repair-raleigh-nc", "/faqs": "/guides", "/mini-split-vs-central-ac": "/blog/mini-split-vs-central-ac", "/plantation-pointe-clayton-nc": "/areas/plantation-pointe-clayton-nc", "/team": "/about" };
+    const oldTo = OLD[url.pathname.toLowerCase().replace(/(\.html|\/)$/, "")];
     if (oldTo) return Response.redirect(new URL(oldTo + url.search, url).toString(), 301);
     // Pages folded into another page (Jax 12/25), and one place that doesn't exist -> the page that answers now.
     const RETIRED = {
@@ -272,6 +272,27 @@ async function route(request, env) {
       "/areas/veterans-parkway-clayton-nc": "/service-areas/clayton-nc",
       "/areas/corinth-holders-clayton-nc": "/service-areas/clayton-nc",
       "/areas/buffalo-road-clayton-nc": "/service-areas/clayton-nc",
+      "/services/sunday-ac-repair-raleigh-nc": "/services/emergency",
+      "/services/open-sundays-no-extra-charge-hvac": "/services/emergency",
+      "/services/after-hours-hvac-repair": "/services/emergency",
+      "/blog/emergency-hvac-repair-garner-nc": "/services/emergency",
+      "/blog/ac-running-not-cooling": "/guides/ac-running-not-cooling",
+      "/blog/things-to-check-when-ac-not-working": "/guides/ac-running-not-cooling",
+      "/blog/heat-pump-icing-up-what-to-do": "/guides/heat-pump-frozen-outdoor-unit",
+      "/blog/why-hvac-maintenance-is-important": "/blog/hvac-maintenance-plan-pays-for-itself",
+      "/areas/crescent-mills-clayton-nc": "/service-areas/wilsons-mills-nc",
+      "/areas/white-oak-garner-nc": "/service-areas/garner-nc",
+      "/areas/vandora-springs-garner-nc": "/service-areas/garner-nc",
+      "/areas/lake-benson-garner-nc": "/service-areas/garner-nc",
+      "/areas/garner-station-nc": "/service-areas/garner-nc",
+      "/areas/wendell-falls-nc": "/service-areas/wendell-nc",
+      "/areas/knightdale-station-nc": "/service-areas/knightdale-nc",
+      "/areas/mingo-creek-knightdale-nc": "/service-areas/knightdale-nc",
+      "/areas/granite-falls-rolesville-nc": "/service-areas/rolesville-nc",
+      "/areas/rolesville-crossing-nc": "/service-areas/rolesville-nc",
+      "/areas/south-lakes-fuquay-varina-nc": "/service-areas/fuquay-varina-nc",
+      "/areas/bentwinds-fuquay-varina-nc": "/service-areas/fuquay-varina-nc",
+      "/areas/sunset-lake-holly-springs-nc": "/service-areas/holly-springs-nc",
     };
     const retiredTo = RETIRED[url.pathname.replace(/(\.html|\/)$/, "")];
     if (retiredTo) return Response.redirect(new URL(retiredTo, url).toString(), 301);
