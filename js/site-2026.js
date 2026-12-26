@@ -2,7 +2,7 @@
  * Loaded (defer) by the shared footer on every page. No framework, no polling.
  *
  *  [data-ff-schedule]  opens the Schedule Now <dialog> (the link still goes to /claim without JS)
- *  [data-ff-view=x]    switches the dialog view (menu | voice)
+ *  [data-ff-view=x]    switches the dialog view (menu)
  *  [data-ff-chat]      closes the dialog and opens the site chat (chat-widget.js)
  *  [data-ff-close]     closes the dialog
  *  [data-track]        every click is sent to the CRM as a cta_click event (attribution.js)
