@@ -257,8 +257,22 @@ async function route(request, env) {
     const OLD = { "/about-us": "/about", "/contact-us": "/contact", "/commercial-hvac": "/commercial", "/residential-hvac": "/services", "/hvac-repair": "/services", "/hvac-installation": "/services/furnace-installation", "/ductwork": "/services/ductwork", "/walk-in-cooler-freezer": "/services/walk-in-cooler-repair-raleigh-nc", "/faqs": "/guides" };
     const oldTo = OLD[url.pathname.toLowerCase().replace(/\/$/, "")];
     if (oldTo) return Response.redirect(new URL(oldTo + url.search, url).toString(), 301);
-    // Retired pages (place doesn't exist) -> their hub.
-    const RETIRED = { "/areas/parks-at-meadowbrook-clayton-nc": "/service-areas/clayton-nc" };
+    // Pages folded into another page (Jax 12/25), and one place that doesn't exist -> the page that answers now.
+    const RETIRED = {
+      "/areas/parks-at-meadowbrook-clayton-nc": "/service-areas/clayton-nc",
+      "/services/heat-pump-repair-clayton-nc": "/service-areas/clayton-nc",
+      "/services/emergency-ac-repair-clayton-nc": "/service-areas/clayton-nc",
+      "/services/same-day-ac-repair-clayton-nc": "/service-areas/clayton-nc",
+      "/areas/emergency-ac-barber-mill-clayton": "/service-areas/clayton-nc",
+      "/areas/heat-pump-repair-flowers-plantation-clayton": "/service-areas/clayton-nc",
+      "/areas/glen-laurel-clayton-nc": "/service-areas/clayton-nc",
+      "/areas/riverwood-clayton-nc": "/service-areas/clayton-nc",
+      "/areas/covered-bridge-clayton-nc": "/service-areas/clayton-nc",
+      "/areas/downtown-clayton-nc": "/service-areas/clayton-nc",
+      "/areas/veterans-parkway-clayton-nc": "/service-areas/clayton-nc",
+      "/areas/corinth-holders-clayton-nc": "/service-areas/clayton-nc",
+      "/areas/buffalo-road-clayton-nc": "/service-areas/clayton-nc",
+    };
     const retiredTo = RETIRED[url.pathname.replace(/(\.html|\/)$/, "")];
     if (retiredTo) return Response.redirect(new URL(retiredTo, url).toString(), 301);
     if (url.pathname === "/gmb" || url.pathname === "/gmb/") {
